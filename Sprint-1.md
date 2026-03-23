@@ -213,6 +213,8 @@ Adicionalmente, se comprobó el correcto funcionamiento del componente de *reran
 
 Por otra parte, la ejecución del flujo completo permitió verificar la integración adecuada entre los componentes principales de la arquitectura: recuperación, *reranking* y generación. El sistema fue capaz de producir respuestas enriquecidas con información externa relevante del dominio, manteniendo además trazabilidad sobre los fragmentos utilizados como soporte contextual. Esto resulta especialmente importante para garantizar claridad técnica, confiabilidad en la respuesta generada y mantenibilidad de la solución implementada.
 
+<img width="2559" height="140" alt="image" src="https://github.com/user-attachments/assets/089676d5-325e-40c3-af8b-b3c5dd032497" />
+
 
 ### Casos de prueba para la HU-RF-11
 
