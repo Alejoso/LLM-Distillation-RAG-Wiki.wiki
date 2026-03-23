@@ -134,9 +134,7 @@ Protopersona 3
 Campo | Contenido
 -- | --
 Nombre | Lucas Monsalve
-Imagen |  
-<img width="142" height="282" alt="image" src="https://github.com/user-attachments/assets/2471430f-b263-4bab-87ba-92d602f541a2" />
-
+Imagen |  <img width="142" height="282" alt="image" src="https://github.com/user-attachments/assets/2471430f-b263-4bab-87ba-92d602f541a2" />
 Edad | 21 años
 Profesión | Estudiante de Ingeniería de Sistemas
 Universidad | Universidad EAFIT
