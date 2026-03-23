@@ -201,4 +201,32 @@ Para verificar la totalidad de las Historias de Usuario, sus criterios de acepta
 
 ### 4.2 Ejecución de Pruebas y Reporte de Errores
 
+### Casos de prueba para la HU-RF-10
+
+Se ejecutaron satisfactoriamente los casos de prueba asociados a la HU. En todos los casos, el comportamiento observado fue el esperado y no se presentaron errores, inconsistencias ni fallos durante la ejecución. Los resultados obtenidos permiten concluir que la arquitectura implementada cumple con los criterios de aceptación definidos para esta historia de usuario.
+
+---
+
+A partir de la ejecución realizada, se evidenció que la arquitectura RAG implementada permite recuperar información pertinente desde la Base de Conocimiento en respuesta a una consulta del usuario. Esto confirma que el sistema cuenta con un mecanismo funcional de búsqueda de contexto, capaz de seleccionar fragmentos relacionados semánticamente con la necesidad de información planteada.
+
+Adicionalmente, se comprobó el correcto funcionamiento del componente de *reranking*, el cual permitió refinar los resultados iniciales obtenidos por la etapa de recuperación. La reasignación de puntajes y el reordenamiento de los fragmentos candidatos contribuyeron a priorizar aquellos con mayor pertinencia frente a la consulta, fortaleciendo así la calidad del contexto entregado al *teacher* antes de la generación de la respuesta final.
+
+Por otra parte, la ejecución del flujo completo permitió verificar la integración adecuada entre los componentes principales de la arquitectura: recuperación, *reranking* y generación. El sistema fue capaz de producir respuestas enriquecidas con información externa relevante del dominio, manteniendo además trazabilidad sobre los fragmentos utilizados como soporte contextual. Esto resulta especialmente importante para garantizar claridad técnica, confiabilidad en la respuesta generada y mantenibilidad de la solución implementada.
+
+
+### Casos de prueba para la HU-RF-11
+
+Se ejecutaron satisfactoriamente los casos de prueba asociados a la HU. En todos los casos, el comportamiento observado fue el esperado y no se presentaron errores, inconsistencias ni bloqueos durante la ejecución. Los resultados obtenidos permiten concluir que la funcionalidad desarrollada cumple con los criterios de aceptación definidos para esta historia de usuario.
+
+---
+
+A partir de la ejecución realizada, se evidenció que la estrategia de *chunking* implementada permite segmentar adecuadamente los documentos del corpus en unidades más pequeñas, preservando continuidad contextual mediante el uso de solapamiento entre fragmentos. Esto garantiza que la información relevante no se pierda durante el proceso de fragmentación y que los documentos queden preparados para ser utilizados en tareas de recuperación semántica.
+
+De igual forma, la implementación del modelo de *embeddings* respondió satisfactoriamente tanto para documentos como para consultas, permitiendo obtener representaciones vectoriales consistentes y funcionales dentro del pipeline. Esta capacidad resulta fundamental para soportar la búsqueda semántica en la arquitectura RAG, ya que habilita la comparación entre consultas de usuario y fragmentos de conocimiento en un mismo espacio vectorial.
+
+Finalmente, se verificó la correcta integración entre el proceso de *chunking* y la generación de *embeddings*, observándose que los fragmentos procesados conservaron tanto su contenido como los metadatos necesarios para su trazabilidad. Esto confirma que la salida del procesamiento cumple con las condiciones requeridas para su posterior almacenamiento e indexación dentro de la Base de Conocimiento.
+
+<img width="1500" height="80" alt="image" src="https://github.com/user-attachments/assets/94e6690b-1979-4d9d-b0a9-737de35bde2b" />
+
+
 ### 4.3 Conexión HUCP-Errores
