@@ -150,6 +150,15 @@ Factores de motivación | Aprender con ejemplos prácticos y comparativos; const
 
 ### 3.1 Descripción del Producto / Servicio
 
+Se propone una plataforma, que constituye un entorno de pruebas diseñado para analizar el rendimiento y la eficiencia de Modelos de Lenguaje Extensos (LLMs). El sistema se centra en la comparación directa de dos modelos que, aunque comparten una arquitectura base, han sido optimizados de forma paralela mediante mecanismos de destilación de conocimiento diferenciados (Baseline vs. Teacher RAG). El objetivo principal es identificar qué técnica de refinamiento presenta un mejor desempeño a la hora racionalizar y responder.
+
+**Flujo de Funcionamiento**
+1. Ingesta de Prompts Unificados: Para garantizar la integridad de la prueba, el sistema utiliza un banco de preguntas predeterminadas. Cada consulta (query) se envía de forma simultánea e idéntica a ambos modelos, eliminando cualquier variable externa que pudiese sesgar el resultado.
+2. Generación de Inferencias: Los modelos procesan la información basándose en su entrenamiento específico. Al haber sido entrenados en paralelo con distintos métodos de destilación, sus respuestas permiten observar variaciones sutiles en la precisión, la coherencia y el razonamiento lógico.
+3. Evaluación mediante "LLM-as-a-Judge": La fase crítica del proceso recae en un tercer modelo de lenguaje de mayor escala, que actúa como un juez imparcial. Este componente utiliza un marco de métricas específicas para calificar las salidas.
+4. Cuantificación de Resultados: Finalmente, el sistema asigna una calificación numérica y cualitativa a cada respuesta, permitiendo a los desarrolladores visualizar qué método de destilación ofrece un balance óptimo entre ligereza técnica y calidad de respuesta.
+
+
 ### 3.2 Propuesta de Valor
 
 La propuesta de valor del sistema se fundamenta en ofrecer un entorno experimental controlado que permita comparar, de manera objetiva y cuantificable, dos enfoques de destilación de modelos de lenguaje: destilación tradicional y destilación a partir de un *teacher* apoyado por RAG.
