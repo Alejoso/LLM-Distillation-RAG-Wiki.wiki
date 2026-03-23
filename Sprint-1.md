@@ -291,7 +291,13 @@ Finalmente, se verificó la correcta integración entre el proceso de *chunking*
 
 <img width="1500" height="80" alt="image" src="https://github.com/user-attachments/assets/94e6690b-1979-4d9d-b0a9-737de35bde2b" />
 
-### Análisis estático del código
+# Calidad del software
+
+## Estandares de nombramiento
+
+En el proyecto se adoptó la convención snake_case para el nombramiento de variables, funciones, archivos y, en general, de los distintos elementos del código que así lo permitan. Esta convención consiste en escribir los nombres en minúsculas y separar cada palabra mediante guiones bajos, por ejemplo: query_text, ranked_chunks o retrieval_context. El uso de snake_case permite mantener uniformidad en la base de código, facilita la lectura y comprensión de los identificadores, y además se alinea con las prácticas recomendadas en Python.
+
+## Análisis estático del código
 
 Ruff aporta una solución directa al requisito de análisis estático de código porque permite inspeccionar automáticamente la base del proyecto sin necesidad de ejecutar el programa. A través de sus reglas de linting, es capaz de detectar errores potenciales, imports no utilizados, variables definidas y no usadas, inconsistencias de estilo y otras malas prácticas comunes en Python. Además, su configuración puede ajustarse según las necesidades del equipo, permitiendo comenzar con un conjunto de reglas recomendado por la comunidad e incrementar gradualmente el nivel de exigencia.
 
