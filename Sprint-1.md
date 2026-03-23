@@ -98,6 +98,8 @@ Campo | Contenido
 -- | --
 Nombre | Robert Thomson
 Imagen |  
+<img width="142" height="282" alt="image" src="https://github.com/user-attachments/assets/2eeb63d6-0c14-44fc-b88e-389c9bbb15ab" />
+
 Edad | 30 años
 Profesión | Ingeniero de Machine Learning
 Ubicación | California, EE.UU.
@@ -116,6 +118,8 @@ Campo | Contenido
 -- | --
 Nombre | Samir Al-Hassan
 Imagen |  
+<img width="142" height="282" alt="image" src="https://github.com/user-attachments/assets/23cc2493-2e15-43b4-8f47-03b03c61af4b" />
+
 Edad | 40 años
 Profesión | Investigador en Inteligencia Artificial Aplicada
 Ubicación | California, EE.UU.
@@ -134,6 +138,8 @@ Campo | Contenido
 -- | --
 Nombre | Lucas Monsalve
 Imagen |  
+<img width="142" height="282" alt="image" src="https://github.com/user-attachments/assets/2471430f-b263-4bab-87ba-92d602f541a2" />
+
 Edad | 21 años
 Profesión | Estudiante de Ingeniería de Sistemas
 Universidad | Universidad EAFIT
