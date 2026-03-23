@@ -202,9 +202,6 @@ Para verificar la totalidad de las Historias de Usuario, sus criterios de acepta
 ### 4.2 Ejecución de Pruebas y Reporte de Errores
 
 ### Casos de prueba para la HU-RF-7
-Aquí tienes el texto adaptado a la **HU-RF-7 – Implementar pipeline baseline**, manteniendo el mismo estilo y nivel técnico:
-
----
 
 Se ejecutaron satisfactoriamente los casos de prueba asociados a la HU. En todos los casos, el comportamiento observado fue el esperado y no se presentaron errores, inconsistencias ni bloqueos durante la ejecución. Los resultados obtenidos permiten concluir que la funcionalidad desarrollada cumple con los criterios de aceptación definidos para esta historia de usuario.
 
@@ -218,6 +215,33 @@ Finalmente, se validó la configuración dinámica del tipo de supervisión, evi
 
 <img width="1600" height="831" alt="image" src="https://github.com/user-attachments/assets/f73be684-509b-443b-91be-041faf52d4a9" />
 
+### Casos de prueba para la HU-RF-8
+
+Se ejecutaron satisfactoriamente los casos de prueba asociados a la HU. En todos los casos, el comportamiento observado fue el esperado y no se presentaron errores, inconsistencias ni bloqueos durante la ejecución. Los resultados obtenidos permiten concluir que la funcionalidad desarrollada cumple con los criterios de aceptación definidos para esta historia de usuario.
+
+A partir de la ejecución realizada, se evidenció que la generación de *soft targets* mediante el modelo *teacher* se implementó correctamente, permitiendo procesar el dataset y producir salidas estructuradas en formato JSONL. Cada ejemplo incluye los campos requeridos, como identificador, prompt, salida del *teacher* y logits, garantizando la compatibilidad con el pipeline de destilación.
+
+De igual forma, el proceso de *clamping* de logits respondió satisfactoriamente, asegurando que los valores generados por el modelo *teacher* se mantengan dentro de un rango definido. Esto contribuye a la estabilidad numérica durante el entrenamiento y evita problemas derivados de valores extremos en las distribuciones de probabilidad.
+
+Asimismo, se verificó la correcta integración del dataset generado con el pipeline de entrenamiento del modelo *student*, observándose que los datos fueron cargados e iterados mediante los mecanismos definidos (como DataLoader) sin necesidad de modificaciones manuales. Los tensores generados presentaron las dimensiones y estructuras esperadas para el proceso de entrenamiento.
+
+Finalmente, se validó la implementación del esquema de supervisión dual, evidenciando que la función de pérdida combina adecuadamente una *soft loss* basada en divergencia KL y una *hard loss* basada en entropía cruzada. Durante la ejecución del entrenamiento, se registraron correctamente en los logs los valores de pérdida total, *soft loss* y *hard loss*, reflejando la ponderación configurada entre ambas. Esto confirma que el proceso de destilación se realiza de manera controlada, estable y alineada con los objetivos definidos.
+
+<img width="1600" height="831" alt="image" src="https://github.com/user-attachments/assets/6885a598-9ca3-41c9-ab82-4ba93d7be68d" />
+
+### Casos de prueba para la HU-RF-9
+
+Se ejecutaron satisfactoriamente los casos de prueba asociados a la HU. En todos los casos, el comportamiento observado fue el esperado y no se presentaron errores, inconsistencias ni bloqueos durante la ejecución. Los resultados obtenidos permiten concluir que la funcionalidad desarrollada cumple con los criterios de aceptación definidos para esta historia de usuario.
+
+A partir de la ejecución realizada, se evidenció que el sistema de guardado periódico de checkpoints fue implementado correctamente, permitiendo almacenar de manera automática los estados del modelo student durante el entrenamiento según la frecuencia configurada. Estos checkpoints incluyen la información necesaria para preservar el estado del entrenamiento, garantizando la continuidad del proceso en caso de interrupciones.
+
+De igual forma, la funcionalidad de reanudación desde checkpoint respondió satisfactoriamente, permitiendo reiniciar el entrenamiento desde un estado previamente guardado sin pérdida de información. Se verificó que tanto los parámetros del modelo como el estado del optimizador y el progreso (steps y epochs) se restauran correctamente, asegurando la consistencia del entrenamiento.
+
+Asimismo, se validó el registro del progreso de entrenamiento mediante la generación de logs estructurados, los cuales incluyen métricas relevantes como la pérdida, así como información del estado del proceso (step, epoch y tiempo de ejecución). Esto facilita el monitoreo continuo del entrenamiento y permite analizar su comportamiento a lo largo del tiempo.
+
+Finalmente, se comprobó que la integración de estas funcionalidades dentro del pipeline baseline es estable y confiable, proporcionando un mecanismo robusto para el seguimiento y recuperación del entrenamiento del modelo student, alineado con los objetivos definidos en la historia de usuario.
+
+<img width="1600" height="831" alt="image" src="https://github.com/user-attachments/assets/9db20e68-bed0-4c7d-a0aa-fcc0f0f58694" />
 
 
 ### Casos de prueba para la HU-RF-10
