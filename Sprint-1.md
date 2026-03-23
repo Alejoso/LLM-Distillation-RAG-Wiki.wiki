@@ -201,6 +201,25 @@ Para verificar la totalidad de las Historias de Usuario, sus criterios de acepta
 
 ### 4.2 Ejecución de Pruebas y Reporte de Errores
 
+### Casos de prueba para la HU-RF-7
+Aquí tienes el texto adaptado a la **HU-RF-7 – Implementar pipeline baseline**, manteniendo el mismo estilo y nivel técnico:
+
+---
+
+Se ejecutaron satisfactoriamente los casos de prueba asociados a la HU. En todos los casos, el comportamiento observado fue el esperado y no se presentaron errores, inconsistencias ni bloqueos durante la ejecución. Los resultados obtenidos permiten concluir que la funcionalidad desarrollada cumple con los criterios de aceptación definidos para esta historia de usuario.
+
+A partir de la ejecución realizada, se evidenció que el proceso de *data synthesis* implementado permite generar de manera adecuada datasets estructurados a partir de documentos de entrada, organizados en formato instrucción–contexto–respuesta. Este proceso garantiza la creación de datos supervisados coherentes y utilizables directamente dentro del pipeline de destilación.
+
+De igual forma, la generación de *soft targets* mediante el modelo *teacher* respondió satisfactoriamente, permitiendo asociar a cada ejemplo salidas enriquecidas en forma de logits o distribuciones de probabilidad. Esta información proporciona una señal de aprendizaje más completa para el modelo *student*, fortaleciendo el proceso de transferencia de conocimiento.
+
+Asimismo, se verificó la correcta integración del dataset generado con el pipeline de entrenamiento del modelo *student*, observándose que los datos fueron consumidos sin necesidad de modificaciones manuales. Esto confirma que el flujo de datos es consistente y que la arquitectura implementada soporta de manera efectiva el entrenamiento automatizado.
+
+Finalmente, se validó la configuración dinámica del tipo de supervisión, evidenciando que el sistema permite seleccionar entre distintos enfoques mediante hyperparámetros, y que dicha selección se refleja correctamente en la ejecución y en los registros del sistema. Esto demuestra que la solución implementada es flexible y extensible para distintos escenarios de destilación.
+
+<img width="1600" height="831" alt="image" src="https://github.com/user-attachments/assets/f73be684-509b-443b-91be-041faf52d4a9" />
+
+
+
 ### Casos de prueba para la HU-RF-10
 
 Se ejecutaron satisfactoriamente los casos de prueba asociados a la HU. En todos los casos, el comportamiento observado fue el esperado y no se presentaron errores, inconsistencias ni fallos durante la ejecución. Los resultados obtenidos permiten concluir que la arquitectura implementada cumple con los criterios de aceptación definidos para esta historia de usuario.
