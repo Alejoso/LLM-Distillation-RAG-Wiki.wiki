@@ -214,6 +214,8 @@ Asimismo, se verificó la correcta integración del dataset generado con el pipe
 Finalmente, se validó la configuración dinámica del tipo de supervisión, evidenciando que el sistema permite seleccionar entre distintos enfoques mediante hyperparámetros, y que dicha selección se refleja correctamente en la ejecución y en los registros del sistema. Esto demuestra que la solución implementada es flexible y extensible para distintos escenarios de destilación.
 
 <img width="1600" height="831" alt="image" src="https://github.com/user-attachments/assets/f73be684-509b-443b-91be-041faf52d4a9" />
+<img width="1600" height="831" alt="image" src="https://github.com/user-attachments/assets/4ea357d2-9785-44df-a49a-2be98867e7ac" />
+
 
 ### Casos de prueba para la HU-RF-8
 
