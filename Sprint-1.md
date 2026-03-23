@@ -97,7 +97,7 @@ Este segmento incluye empresas que utilizan LLMs para asistentes internos, siste
 Campo | Contenido
 -- | --
 Nombre | Robert Thomson
-Imagen |  
+Imagen |  <img width="142" height="282" alt="image" src="https://github.com/user-attachments/assets/2983e6de-6997-425d-bdb8-c90d227a5ddd" />
 Edad | 30 años
 Profesión | Ingeniero de Machine Learning
 Ubicación | California, EE.UU.
