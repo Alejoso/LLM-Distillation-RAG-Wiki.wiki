@@ -291,5 +291,23 @@ Finalmente, se verificó la correcta integración entre el proceso de *chunking*
 
 <img width="1500" height="80" alt="image" src="https://github.com/user-attachments/assets/94e6690b-1979-4d9d-b0a9-737de35bde2b" />
 
+### Análisis estático del código
 
-### 4.3 Conexión HUCP-Errores
+Ruff aporta una solución directa al requisito de análisis estático de código porque permite inspeccionar automáticamente la base del proyecto sin necesidad de ejecutar el programa. A través de sus reglas de linting, es capaz de detectar errores potenciales, imports no utilizados, variables definidas y no usadas, inconsistencias de estilo y otras malas prácticas comunes en Python. Además, su configuración puede ajustarse según las necesidades del equipo, permitiendo comenzar con un conjunto de reglas recomendado por la comunidad e incrementar gradualmente el nivel de exigencia.
+
+Adicionalmente, Ruff puede reforzar estándares de nombramiento y estilo cuando se habilitan reglas adecuadas, ayudando a mantener consistencia en aspectos como convenciones de nombres, organización de imports y estructura general del código. También ofrece capacidades de corrección automática mediante comandos como `ruff check --fix` y `ruff format`, lo que permite corregir de forma rápida muchos problemas estéticos y de formato. Gracias a esto, Ruff no solo cumple el rol de herramienta de análisis estático, sino que también funciona como apoyo en la estandarización visual del proyecto, reduciendo trabajo manual y mejorando la uniformidad del código desarrollado por todo el equipo.
+
+El archivo de configuración utilizado en Ruff es el siguiente:
+```toml
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+```
