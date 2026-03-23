@@ -115,8 +115,7 @@ Factores de decisión | Relación costo-beneficio del modelo; facilidad de integ
 Campo | Contenido
 -- | --
 Nombre | Samir Al-Hassan
-Imagen |  
-<img width="142" height="282" alt="image" src="https://github.com/user-attachments/assets/23cc2493-2e15-43b4-8f47-03b03c61af4b" />
+Imagen |  <img width="142" height="282" alt="image" src="https://github.com/user-attachments/assets/23cc2493-2e15-43b4-8f47-03b03c61af4b" />
 Edad | 40 años
 Profesión | Investigador en Inteligencia Artificial Aplicada
 Ubicación | California, EE.UU.
