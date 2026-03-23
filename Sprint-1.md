@@ -201,6 +201,22 @@ Para verificar la totalidad de las Historias de Usuario, sus criterios de acepta
 
 ### 4.2 Ejecución de Pruebas y Reporte de Errores
 
+### Casos de prueba para la HU-RF-6
+
+Se ejecutaron satisfactoriamente los casos de prueba asociados a la HU. En todos los casos, el comportamiento observado fue el esperado y no se presentaron errores, inconsistencias ni bloqueos durante la ejecución. Los resultados obtenidos permiten concluir que la funcionalidad desarrollada cumple con los criterios de aceptación definidos para esta historia de usuario.
+
+A partir de la ejecución realizada, se evidenció que el proceso de consolidación de documentos limpios fue implementado correctamente, permitiendo filtrar el corpus legal en función de métricas de calidad. Se verificó que únicamente los documentos clasificados como HIGH y MEDIUM fueron incluidos en el dataset final, mientras que los documentos DEFECTIVE fueron excluidos y almacenados en las rutas correspondientes, garantizando la calidad del corpus.
+
+De igual forma, la generación del corpus para entrenamiento MLM respondió satisfactoriamente, produciendo un conjunto de oraciones segmentadas, normalizadas y filtradas por longitud. Este proceso asegura que el dataset resultante sea adecuado para tareas de modelado de lenguaje en el dominio legal colombiano.
+
+Asimismo, se validó la generación del dataset de destilación mediante el uso de un modelo LLM, evidenciando que se producen ejemplos estructurados en formato instruction–response conforme a la distribución de tipos de preguntas definida. Se comprobó que la cantidad de ejemplos generados por documento cumple con lo esperado, garantizando consistencia en la construcción del dataset.
+
+Finalmente, se verificó la correcta exportación de los datasets generados, observándose que los archivos se almacenan en formato JSON con una estructura consistente y con los campos requeridos (como instruction, context y response). Esto confirma que los datos están preparados para ser utilizados directamente en procesos de entrenamiento y destilación dentro del proyecto.
+
+<img width="1600" height="831" alt="image" src="https://github.com/user-attachments/assets/e86da7c6-8fef-4faa-8d5a-4173a5f08061" />
+<img width="1600" height="831" alt="image" src="https://github.com/user-attachments/assets/ace4f618-5455-4b02-b743-53712d37fdc0" />
+
+
 ### Casos de prueba para la HU-RF-7
 
 Se ejecutaron satisfactoriamente los casos de prueba asociados a la HU. En todos los casos, el comportamiento observado fue el esperado y no se presentaron errores, inconsistencias ni bloqueos durante la ejecución. Los resultados obtenidos permiten concluir que la funcionalidad desarrollada cumple con los criterios de aceptación definidos para esta historia de usuario.
