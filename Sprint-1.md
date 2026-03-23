@@ -98,7 +98,6 @@ Campo | Contenido
 -- | --
 Nombre | Robert Thomson
 Imagen |  
-
 Edad | 30 años
 Profesión | Ingeniero de Machine Learning
 Ubicación | California, EE.UU.
