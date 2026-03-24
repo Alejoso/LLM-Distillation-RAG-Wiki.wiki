@@ -327,7 +327,7 @@ quote-style = "double"
 indent-style = "space"
 ```
 
-# Photos
+# Fotos
 
 <img width="1600" height="805" alt="image" src="https://github.com/user-attachments/assets/bed33cb4-3370-4bfc-b785-f8fd6ec5c597" />
 
