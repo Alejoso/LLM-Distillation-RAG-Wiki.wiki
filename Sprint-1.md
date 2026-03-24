@@ -326,3 +326,11 @@ ignore = []
 quote-style = "double"
 indent-style = "space"
 ```
+
+# Photos
+
+<img width="1600" height="805" alt="image" src="https://github.com/user-attachments/assets/bed33cb4-3370-4bfc-b785-f8fd6ec5c597" />
+
+<img width="1600" height="830" alt="image" src="https://github.com/user-attachments/assets/a2dc77f5-29ff-4a1b-bf9a-de5a36e87e6b" />
+
+<img width="1600" height="645" alt="image" src="https://github.com/user-attachments/assets/6de03228-99b8-476f-8a07-9d9f92e6694f" />
