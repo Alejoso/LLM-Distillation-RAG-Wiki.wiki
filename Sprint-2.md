@@ -131,5 +131,4 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 ### Criterios de éxito
 - Likert promedio ≥ 4/5 en ambas preguntas cuantitativas.
 
-
-
+6.2 Pruebas Automáticas de Software
