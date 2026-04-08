@@ -1,5 +1,81 @@
 # Sprint 2
 
+## 5. Riesgos
+
+### 5.1 Inventario de Riesgos
+
+| Código | Riesgo | Descripción |
+|---|---|---|
+| R1 | Falla del servidor | Interrupción del servicio durante periodos de hasta 10 minutos debido a fallas en el servidor o en la infraestructura de despliegue, afectando la ejecución de procesos críticos (especialmente procesos de destilado). |
+| R2 | Abandono de un colaborador clave | Salida de un integrante con conocimiento crítico del sistema durante la fase de desarrollo u operación, generando retrasos de hasta 2 semanas en la entrega o mantenimiento del servicio. |
+| R3 | Filtración de información | Acceso no autorizado o fuga de información sensible (modelos, datos o lógica del negocio), generando pérdida de ventaja competitiva o incumplimiento de acuerdos de confidencialidad. |
+| R4 | Baja captación de clientes | No alcanzar un mínimo de 10 clientes mensuales durante los primeros 3 meses de operación, afectando la sostenibilidad financiera del proyecto. |
+| R5 | Entrada de competencia fuerte | Ingreso al mercado de empresas con mayor capacidad tecnológica o financiera que ofrezcan soluciones similares, reduciendo la participación de mercado en la fase inicial. |
+| R6 | Baja generación de leads | Generación inferior a 30 leads mensuales a través de canales digitales, limitando la conversión a clientes y el crecimiento comercial. |
+| R7 | Desviación en costos del proyecto | Incremento de más del 10% sobre los costos estimados debido a imprevistos técnicos u operativos, afectando la rentabilidad del negocio. |
+
+---
+
+### 5.2 Matriz de Probabilidad e Impacto
+
+En la siguiente tabla se ubica cada riesgo según su probabilidad estimada de ocurrencia y su impacto potencial sobre el proyecto.
+
+|  | **Despreciable** | **Marginal** | **Moderado** | **Crítico** | **Catastrófico** |
+|---|---|---|---|---|---|
+| **Seguro** | Mínimo | Moderado | Alto | Extremo | Extremo |
+| **Muy Probable** | Mínimo | Bajo | Moderado | Moderado | Extremo |
+| **Posible** | Mínimo | Bajo | Moderado | Moderado | Alto |
+| **Poco Probable** | Mínimo | Bajo | Bajo | Moderado | Alto |
+| **Raro** | Mínimo | Mínimo | Bajo | Moderado | Alto |
+
+**Ubicación de los riesgos:**
+
+| Código | Riesgo | Probabilidad | Impacto | Nivel |
+|---|---|---|---|---|
+| R1 | Falla del servidor | Posible | Moderado | **Moderado** |
+| R2 | Abandono de colaborador clave | Poco Probable | Crítico | **Moderado** |
+| R3 | Filtración de información | Raro | Crítico | **Moderado** |
+| R4 | Baja captación de clientes | Posible | Crítico | **Moderado** |
+| R5 | Entrada de competencia fuerte | Muy Probable | Moderado | **Moderado** |
+| R6 | Baja generación de leads | Posible | Marginal | **Bajo** |
+| R7 | Desviación en costos del proyecto | Posible | Marginal | **Bajo** |
+
+---
+
+### 5.3 Matriz RACI
+
+**Roles:**
+- **PO** – Mateo Ríos Querubín (Product Owner, Provectus)
+- **SM** – Alejandro Tirado (Scrum Master / Arquitecto RAG)
+- **TL** – Simon Garcia (Tech Lead / Ing. de Entrenamiento)
+- **Dev1** – Juan Trujillo (Ingeniero de Datos)
+- **Dev2** – Andrés Pérez (Especialista en Evaluación)
+
+| Actividad de gestión de riesgos | PO | SM | TL | Dev1 | Dev2 |
+|---|---|---|---|---|---|
+| 1. Identificar riesgos | A | R | C | C | C |
+| 2. Evaluar probabilidad e impacto | I | R | C | C | C |
+| 3. Definir estrategias de mitigación | C | A | R | C | C |
+| 4. Monitorear riesgos activos por sprint | I | R | C | I | I |
+| 5. Escalar riesgos críticos al cliente | A | R | I | I | I |
+| 6. Ejecutar plan de mitigación técnico | I | A | R | R | R |
+| 7. Reportar estado de riesgos al PO | A | R | I | I | I |
+| 8. Actualizar inventario de riesgos | I | A | R | C | C |
+
+---
+
+### 5.4 Estrategias de Mitigación
+
+| Código | Riesgo | Estrategia de Mitigación | Responsable |
+|---|---|---|---|
+| R1 | Falla del servidor | Configurar reintentos automáticos en los pipelines de entrenamiento y despliegue. Documentar el procedimiento de reanudación desde checkpoint para que cualquier integrante pueda retomarlo sin pérdida de progreso. | TL |
+| R2 | Abandono de un colaborador clave | Mantener documentación técnica actualizada en la wiki por rama (RAG, Distillation, Datos, Evaluación). Realizar sesiones de knowledge transfer entre sprints para que al menos dos integrantes conozcan cada componente crítico. | SM |
+| R3 | Filtración de información | No versionar credenciales, API keys ni modelos entrenados en el repositorio (controlado vía `.gitignore`). Usar variables de entorno y archivos `.env` locales. Restringir acceso al repositorio solo a integrantes del equipo. | TL |
+| R4 | Baja captación de clientes | Validar tempranamente la propuesta de valor con Provectus como cliente ancla antes del Sprint 3. Ajustar el pitch con base en los resultados cuantitativos del experimento (métricas de evaluación del modelo). | PO / SM |
+| R5 | Entrada de competencia fuerte | Diferenciarse por el dominio específico (derecho colombiano) y la reproducibilidad del experimento. Documentar el pipeline completo como activo de conocimiento, generando evidencia que sea difícil de replicar rápidamente. | SM / TL |
+| R6 | Baja generación de leads | Activar la campaña de Instagram planificada en el presupuesto desde el inicio de la operación. Complementar con participación en comunidades técnicas (LinkedIn, eventos de IA) donde se encuentran los segmentos objetivo. | PO |
+| R7 | Desviación en costos del proyecto | Monitorear el consumo de cómputo (Google Colab, Apolo) semanalmente y compararlo con el presupuesto estimado. Activar el rubro de imprevistos (10% = $1.254.650) si se supera el 80% del presupuesto planeado antes de finalizar el sprint. | SM |
+
 # Protocolo Pruebas de Usabilidad
 
 ## LLM-Distill-Rag
