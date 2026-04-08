@@ -27,7 +27,7 @@ Una vez se tengan definidos los parámetros de la sesión, se procederá con las
 3. Ejecución de la sesión (realización de tareas y preguntas).
 4. Agradecimiento al usuario por su participación en la investigación.
 
-## Hipótesis, tareas y preguntas
+# Hipótesis, tareas y preguntas
 
 ## H1: El usuario puede completar los flujos principales de la aplicación sin asistencia externa.
 
