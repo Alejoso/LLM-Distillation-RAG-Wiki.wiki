@@ -10,13 +10,17 @@ Evaluar la usabilidad de la aplicación web para garantizar una experiencia efic
 
 ## Logística de la prueba
 
+Esta prueba de usabilidad tiene como objetivo evaluar la experiencia de usuario de una aplicación web que presenta los resultados de nuestro experimento comparativo. La evaluación se centra en cinco dimensiones clave: la capacidad del usuario para navegar de forma autónoma por la aplicación, comparar el rendimiento de los modelos a través del playground, interpretar correctamente las métricas presentadas, comprender el propósito del experimento a partir de la propia interfaz y valorar si la representación visual facilita la lectura de los resultados. Para ello, se plantean tareas concretas que el usuario debe realizar mientras se observa su comportamiento, seguidas de preguntas post-tarea con escalas Likert y preguntas abiertas que permiten medir tanto la eficacia como la percepción subjetiva de la experiencia.
+
 - Lugar: Universidad EAFIT
 - Fecha: 28 de abril del 2026
 - Duración: 1 hora
 - Personas: 
     - Mateo Querubín (usuario que realiza la prueba)
-    - Simon Sloan García Villa (Contextualización al usuario y realizar preguntas de apertura)
-    - Alejandro Tirado (Realizar preguntas al finalizar la prueba y generar conclusiones significativas sobre la sesión)
+    - Simon Sloan García Villa (Contextualización al usuario)
+    - Alejandro Tirado (Realización de preguntas)
+    - Juan Esteban Trujillo (Observación del comportamiento del usuario y toma de notas)
+    - Andrés Pérez (Observación del comportamiento del usuario y toma de notas)
 - Equipos necesarios: computador
 
 ## Flujo de actividades de una sesión
