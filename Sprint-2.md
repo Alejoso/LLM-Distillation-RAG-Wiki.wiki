@@ -90,7 +90,19 @@ Finalmente, se incorpora un rubro de imprevistos equivalente al 10% del total de
 | R6 | Baja generación de leads | Generación inferior a 30 leads mensuales a través de canales digitales, limitando la conversión a clientes y el crecimiento comercial. |
 | R7 | Desviación en costos del proyecto | Incremento de más del 10% sobre los costos estimados debido a imprevistos técnicos u operativos, afectando la rentabilidad del negocio. |
 
-### 5.3 Matriz RACI
+## 2.2 Matriz de Probabilidad e Impacto
+
+Código | Riesgo | Probabilidad | Impacto | Nivel de Riesgo (Según Matriz)
+-- | -- | -- | -- | --
+R1 | Falla del servidor | Posible | Moderado | Riesgo Moderado
+R2 | Abandono de un colaborador clave | Poco Probable | Crítico | Riesgo Moderado
+R3 | Filtración de información | Raro | Catastrófico | Riesgo Alto
+R4 | Baja captación de clientes | Posible | Crítico | Riesgo Moderado
+R5 | Entrada de competencia fuerte | Muy Probable | Crítico | Riesgo Moderado
+R6 | Baja generación de leads | Posible | Moderado | Riesgo Moderado
+R7 | Desviación en costos del proyecto | Muy Probable | Moderado | Riesgo Moderado
+
+## 2.3 Matriz RACI
 
 **Roles:**
 - **PO** – Mateo Ríos Querubín (Product Owner, Provectus)
@@ -109,6 +121,18 @@ Finalmente, se incorpora un rubro de imprevistos equivalente al 10% del total de
 | 6. Ejecutar plan de mitigación técnico | I | A | R | R | R |
 | 7. Reportar estado de riesgos al PO | A | R | I | I | I |
 | 8. Actualizar inventario de riesgos | I | A | R | C | C |
+
+## 2.4 Estrategias de Mitigación
+
+Código | Riesgo | Estrategia de Mitigación |
+-- | -- | -- |
+R1 | Falla del servidor | Implementar un sistema de guardado automático (checkpoints) frecuente durante el entrenamiento del modelo destilado. Así, si el servidor cae, se reanuda desde el último punto sin perder horas de cómputo GPU. |
+R2 | Abandono de un colaborador clave | Mantener una documentación técnica exhaustiva. Fomentar revisiones de código periódicas para evitar silos de conocimiento. |
+R3 | Filtración de información | Implementar control de acceso estricto a los repositorios y bases de datos vectoriales. Firmar acuerdos de confidencialidad con todos los miembros y evitar el uso de datos sensibles reales en entornos de prueba. |
+R4 | Baja captación de clientes | Desarrollar pilotos controlados gratuitos o casos de estudio muy específicos mostrando las métricas de rendimiento (precisión y latencia) del modelo destilado frente al baseline para generar confianza inmediata en los primeros adaptadores. |
+R5 | Entrada de competencia fuerte | Enfocar el modelo destilado apoyado por RAG en un nicho de dominio específico y especializado, donde la competencia generalista no tenga el mismo contexto, acelerando el momento de lanzar el producto al mercado con un Producto Mínimo Viable. |
+R6 | Baja generación de leads | Optimizar la estrategia de difusión creando contenido técnico de valor para atraer clientes interesados en optimización. |
+R7 | Desviación en costos del proyecto | Configurar alertas de facturación estrictas en la nube. Optimizar el uso de recursos utilizando instancias Spot para tareas de entrenamiento que no requieran alta disponibilidad, y limitar/monitorear la cantidad de tokens enviados al modelo profesor. |
 
 ---
 # Protocolo Pruebas de Usabilidad
