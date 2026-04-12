@@ -1,6 +1,94 @@
 # Sprint 2
 
-## 5. Riesgos
+# 1. Finanzas
+
+## 1.1 Presupuesto Pre-Operación
+
+### 1.1.1 Tabla Presupuesto Pre-Operación
+
+| CONCEPTO | UNIDAD | CANTIDAD | SUBTOTAL |
+|---|---:|---:|---:|
+| **PERSONAL** |  |  |  |
+| Personal Técnico y de Ventas | Hora | 200 | $7.754.000 |
+| **Subtotal Personal** |  |  | **$7.754.000** |
+| **EQUIPOS** |  |  |  |
+| Desgaste equipos | Hora | 200 | $228.000 |
+| **Subtotal Equipos** |  |  | **$228.000** |
+| **LICENCIAS Y ACTIVOS DIGITALES** |  |  |  |
+| Plan Pro Google Colab | Mensual | 4 | $168.000 |
+| Formación (Datacamp) | Mensual | 4 | $648.000 |
+| Elaboración página web | Pago único | 1 | $2.000.000 |
+| Pago dominio | Mensual | 1 | $65.000 |
+| Máquina de despliegue | Mensual | 1 | $45.900 |
+| **Subtotal Licencias** |  |  | **$2.926.900** |
+| **TRANSPORTE** |  |  |  |
+| Transporte reuniones | Trayecto | 32 | $137.600 |
+| **Subtotal Transporte** |  |  | **$137.600** |
+| **PROPIEDAD INTELECTUAL** |  |  |  |
+| Registro de Marca | Pago único | 1 | $1.200.000 |
+| **Subtotal PI** |  |  | **$1.200.000** |
+| **PUBLICIDAD** |  |  |  |
+| Campaña Instagram | Mensual | 1 | $300.000 |
+| **Subtotal Publicidad** |  |  | **$300.000** |
+| **IMPREVISTOS** |  |  |  |
+| Imprevistos (10%) | Global | 1 | $1.254.650 |
+| **Subtotal Imprevistos** |  |  | **$1.254.650** |
+| **TOTAL** |  |  | **$13.801.150** |
+
+### 1.1.2 Justificación Tabla Presupuesto Pre-Operación
+
+El presente presupuesto de pre-operación se construye bajo un enfoque de **mínimo producto viable (MVP)**, priorizando la entrada temprana al mercado con una estructura de costos controlada y eficiente. En este sentido, se asume un equipo base conformado por cuatro integrantes con formación técnica, quienes desempeñan múltiples roles (investigación, desarrollo y gestión comercial), lo cual permite reducir significativamente los costos asociados a contratación de personal especializado en etapas iniciales.
+
+El costo del recurso humano se estima a partir de una tarifa promedio por hora alineada con perfiles junior–semi senior en el contexto local, considerando un total de 200 horas de trabajo acumuladas para el desarrollo y validación inicial del servicio. Este valor incorpora tanto actividades técnicas como comerciales necesarias para la puesta en marcha.
+
+En cuanto a infraestructura tecnológica, se opta por soluciones en la nube y herramientas digitales bajo esquemas de suscripción, tales como plataformas de cómputo, formación especializada y servicios de despliegue. Estas decisiones responden a criterios de escalabilidad, flexibilidad operativa y reducción de inversión en activos físicos. Asimismo, el desarrollo de la página web se contempla como un activo estratégico, orientado a la presentación profesional del servicio y la captación de clientes, por lo cual se asigna un presupuesto acorde a soluciones personalizadas de complejidad media.
+
+El presupuesto no considera costos asociados a infraestructura física (oficinas), dado que el modelo operativo planteado se basa en trabajo remoto, lo cual es consistente con tendencias actuales en emprendimientos de base tecnológica y permite una optimización significativa de recursos.
+
+Por otra parte, se incluyen costos de registro de marca como parte de la estrategia de protección de propiedad intelectual, así como una inversión inicial en publicidad digital enfocada en validación de mercado mediante campañas de bajo alcance controlado. Estas campañas no buscan escalamiento, sino la obtención de retroalimentación temprana del cliente.
+
+Finalmente, se incorpora un rubro de imprevistos equivalente al 10% del total del presupuesto, con el fin de cubrir posibles desviaciones en costos, garantizando así una mayor robustez financiera en la fase de pre-operación. En conjunto, este presupuesto refleja una estrategia austera pero funcional, orientada a maximizar el aprendizaje y validar la propuesta de valor con el menor nivel de inversión posible.
+
+---
+
+## 1.2 Presupuesto de la Operación
+
+### 1.2.1 Costos Fijos
+
+| Rubro | Valor mensual |
+|---|---:|
+| Honorarios equipo base (4 personas - dedicación parcial) | $4.000.000 |
+| Plan Pro Google Colab (4 licencias) | $168.000 |
+| Servidor / Máquina de despliegue | $45.900 |
+| Dominio web | $65.000 |
+| Publicidad base continua | $300.000 |
+| **TOTAL COSTOS FIJOS** | **$4.578.900** |
+
+### 1.2.2 Costos Variables
+
+| Rubro | Valor por unidad o cliente |
+|---|---:|
+| Transporte para adquisición de cliente (4 trayectos) | $17.200 |
+| Costo de adquisición por cliente (publicidad adicional) | $10.000 |
+| Consumo adicional de cómputo (según uso) | $5.000 |
+| Tiempo operativo por cliente (soporte y ajustes) | $30.000 |
+| **TOTAL VARIABLE POR CLIENTE** | **$62.200** |
+
+---
+
+## 2. Riesgos
+
+## 2.1 Inventario de Riesgos
+
+| Código | Riesgo | Descripción |
+|---|---|---|
+| R1 | Falla del servidor | Interrupción del servicio durante periodos de hasta 10 minutos debido a fallas en el servidor o en la infraestructura de despliegue, afectando la ejecución de procesos críticos (especialmente procesos de destilado). |
+| R2 | Abandono de un colaborador clave | Salida de un integrante con conocimiento crítico del sistema durante la fase de desarrollo u operación, generando retrasos de hasta 2 semanas en la entrega o mantenimiento del servicio. |
+| R3 | Filtración de información | Acceso no autorizado o fuga de información sensible (modelos, datos o lógica del negocio), generando pérdida de ventaja competitiva o incumplimiento de acuerdos de confidencialidad. |
+| R4 | Baja captación de clientes | No alcanzar un mínimo de 10 clientes mensuales durante los primeros 3 meses de operación, afectando la sostenibilidad financiera del proyecto. |
+| R5 | Entrada de competencia fuerte | Ingreso al mercado de empresas con mayor capacidad tecnológica o financiera que ofrezcan soluciones similares, reduciendo la participación de mercado en la fase inicial. |
+| R6 | Baja generación de leads | Generación inferior a 30 leads mensuales a través de canales digitales, limitando la conversión a clientes y el crecimiento comercial. |
+| R7 | Desviación en costos del proyecto | Incremento de más del 10% sobre los costos estimados debido a imprevistos técnicos u operativos, afectando la rentabilidad del negocio. |
 
 ### 5.3 Matriz RACI
 
