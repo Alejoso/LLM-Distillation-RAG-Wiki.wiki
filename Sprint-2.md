@@ -259,10 +259,3 @@ Esta sección documenta las pruebas automáticas implementadas para la rama `Dat
 | `normalize_body` – limpia texto crudo extraído de HTML (más de 40 reglas regex) | Unitaria | Función pura agrupada por categoría de regla (espacios, estructura legal, decimales, listas, puntuación). Cada categoría se prueba de forma independiente para aislar fallos. |
 | `remove_metadata_lines` – elimina líneas de metadata del cuerpo del texto extraído | Unitaria | Función pura. Las pruebas verifican la eliminación de líneas de source y subtipo, la conservación del contenido no relacionado y el manejo de entradas vacías. |
 | `strip_unwanted_elements` – elimina elementos de UI de un objeto BeautifulSoup | Unitaria | Se prueba usando strings HTML en memoria, sin necesidad de leer archivos reales. Las pruebas cubren etiquetas script/style, elementos ocultos, bloques TOC y la conservación del contenido real. |
-
-## Notas
-
-- Cada funcionalidad tiene al menos un test de **happy path** (entrada válida → resultado correcto) y un test de **flujo alternativo** (entrada vacía, caso borde o sin coincidencias → no explota).
-- No se prueba funciones de I/O puro como `process_directory` o `run_scraper`, ya que dependen del sistema de archivos o peticiones HTTP reales.
-- Framework utilizado: **pytest** con **pytest-cov** para el control de cobertura.
-- Todas las pruebas están en `tests/unit/` y se ejecutan con `python -m pytest tests/ -v`.
