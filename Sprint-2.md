@@ -271,6 +271,6 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 | `Reranker.rerank_similarity_results()` — Construcción de pares query-passage | Unitaria (con mock) | Valida que los pares `[query, passage]` enviados al modelo de reranking sean los correctos. Un error en la formación de estos pares produciría scores incorrectos sin levantar excepciones, haciendo el bug difícil de detectar en producción. Se verifica con `assert_called_once_with()`. |
 | `Reranker.rerank_similarity_results()` — Casos límite (lista vacía, top_k > resultados, scores iguales) | Unitaria (con mock) | Protege contra edge cases del pipeline: cuando no hay resultados de similaridad (debe retornar `[]` sin llamar al modelo), cuando `top_k` excede la cantidad de documentos (no debe crashear), y cuando todos los scores son iguales (no debe perder documentos). Estos escenarios ocurren en producción cuando las queries no tienen buena cobertura en la base vectorial. |
 
-<img width="2559" height="584" alt="image" src="https://github.com/user-attachments/assets/02e96f52-3512-4080-9ffd-cc7330285f12" />
+<img width="2559" height="300" alt="image" src="https://github.com/user-attachments/assets/02e96f52-3512-4080-9ffd-cc7330285f12" />
 
  
