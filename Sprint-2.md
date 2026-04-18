@@ -247,7 +247,7 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 
 ## Estrategia de Pruebas — Rama Datasets-experiment
 
-Esta sección documenta las pruebas automáticas implementadas para la rama `Datasets-experiment`, que contiene el pipeline de procesamiento y limpieza de documentos legales colombianos.
+### Datasets-experiment
 
 | Funcionalidad | Tipo de Prueba | Justificación |
 |---|---|---|
@@ -259,3 +259,17 @@ Esta sección documenta las pruebas automáticas implementadas para la rama `Dat
 | `normalize_body` – limpia texto crudo extraído de HTML (más de 40 reglas regex) | Unitaria | Función pura agrupada por categoría de regla (espacios, estructura legal, decimales, listas, puntuación). Cada categoría se prueba de forma independiente para aislar fallos. |
 | `remove_metadata_lines` – elimina líneas de metadata del cuerpo del texto extraído | Unitaria | Función pura. Las pruebas verifican la eliminación de líneas de source y subtipo, la conservación del contenido no relacionado y el manejo de entradas vacías. |
 | `strip_unwanted_elements` – elimina elementos de UI de un objeto BeautifulSoup | Unitaria | Se prueba usando strings HTML en memoria, sin necesidad de leer archivos reales. Las pruebas cubren etiquetas script/style, elementos ocultos, bloques TOC y la conservación del contenido real. |
+
+### RAG
+
+## Matriz de Pruebas
+ 
+| Funcionalidad | Tipo de Prueba | Justificación |
+|---|---|---|
+| `ranked_to_retrieval_context()` — Extracción de textos válidos de chunks rankeados | Unitaria | Es una función pura sin dependencias externas: recibe una lista de diccionarios y retorna una lista de strings. El comportamiento es determinístico, lo que permite verificar la transformación de datos con asserts directos sin necesidad de mocks ni infraestructura. |
+| `ranked_to_retrieval_context()` — Manejo de entradas vacías, `None`, y whitespace | Unitaria + Propiedades (`parametrize`) | Se necesita garantizar que la función no lance excepciones ante datos sucios o incompletos, algo común en pipelines de RAG donde los chunks pueden llegar con campos faltantes. Se usó `@pytest.mark.parametrize` para cubrir múltiples variantes de valores en blanco (`""`, `"   "`, `\n`, `\t`, `None`) en un solo test, verificando la propiedad de que cualquier valor en blanco es filtrado. |
+| `Reranker.__init__()` — Inicialización del modelo BGE Reranker | Unitaria (con mock) | Verifica que el constructor instancie correctamente el `FlagReranker` interno. Se mockea el módulo `FlagEmbedding` completo (`sys.modules`) porque la librería requiere GPU y descarga de modelos (~1 GB), haciendo inviable su ejecución en CI o en máquinas sin hardware especializado. |
+| `Reranker.rerank_similarity_results()` — Reordenamiento y selección de top-k chunks | Unitaria (con mock) | Es la lógica central del reranker: recibe resultados de similaridad, los re-evalúa con el modelo BGE y retorna los mejores `top_k` ordenados por `rerank_score`. Se mockea únicamente `compute_score()` para aislar la lógica de ordenamiento y slicing, que es lo que realmente se quiere testear. Se verifican: el orden correcto, el respeto del parámetro `top_k`, y la preservación de metadata y scores originales. |
+| `Reranker.rerank_similarity_results()` — Construcción de pares query-passage | Unitaria (con mock) | Valida que los pares `[query, passage]` enviados al modelo de reranking sean los correctos. Un error en la formación de estos pares produciría scores incorrectos sin levantar excepciones, haciendo el bug difícil de detectar en producción. Se verifica con `assert_called_once_with()`. |
+| `Reranker.rerank_similarity_results()` — Casos límite (lista vacía, top_k > resultados, scores iguales) | Unitaria (con mock) | Protege contra edge cases del pipeline: cuando no hay resultados de similaridad (debe retornar `[]` sin llamar al modelo), cuando `top_k` excede la cantidad de documentos (no debe crashear), y cuando todos los scores son iguales (no debe perder documentos). Estos escenarios ocurren en producción cuando las queries no tienen buena cobertura en la base vectorial. |
+ 
