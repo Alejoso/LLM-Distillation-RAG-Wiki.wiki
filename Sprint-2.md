@@ -278,6 +278,16 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 
 <html><head></head><body>
 
+### Judge
+
+| Funcionalidad | Tipo de Prueba | Justificación |
+|---|---|---|
+| `SingleJudgeOut` – valida scores 1–5, truncamiento de `issues`/`suggestions` a 3, y `one_sentence_summary` no vacío | Unitaria con `parametrize` | Modelo Pydantic puro sin dependencias externas. `parametrize` cubre los 4 scores en valores frontera (0 y 6) sin duplicar código. Se valida truncamiento a 3 elementos, rechazo de summary vacío/whitespace, stripping de espacios, `extra="forbid"` y valores por defecto de listas. |
+| `OllamaConfig` – valores por defecto y validadores de URL y temperatura | Unitaria | Modelo Pydantic puro. Verifica defaults críticos (`url`, `max_retries`, `temperature`, `seed`, `ollama_format`), rechazo de URLs sin `http://`/`https://`, temperatura fuera de rango (>2.0) y campos extra prohibidos. |
+| `parse_input_item` – parsing de diccionarios crudos a `SingleInput` | Unitaria | Función pura. Verifica el happy path, ausencia de `question` o `answer`, dict vacío, y que campos extra se ignoren gracias a `ConfigDict(extra="ignore")`. |
+| `OllamaClient.extract_json` – extracción de JSON desde texto crudo del LLM | Unitaria | Función pura. Cubre JSON limpio, JSON envuelto en texto, markdown fences, JSON anidado, string vacío y ausencia total de JSON. Crítica porque los LLMs frecuentemente devuelven texto alrededor del JSON válido. |
+| `Judge._format_result` – mapeo de scores a labels y cálculo de `weighted_score` | Unitaria (mock del client) | Verifica presencia de las 12 claves del resultado, correspondencia label↔score según los diccionarios, cálculo correcto del weighted score con los pesos definidos, y casos frontera (todos 1 → 1.0, todos 5 → 5.0). |
+| `Judge.evaluate_single` – flujo completo de evaluación con reintentos | Unitaria (mock del client) | Cubre: éxito en primer intento, selección de formato `schema` vs `json`, reintento tras fallo en `extract_json`, reintentos agotados que retornan `({}, error)`, mensaje de corrección añadido al historial, propagación de campos opcionales (`reference`, `context`, `key_points`) al prompt, y `ValidationError` por score fuera de rango que dispara reintento. |
 
 | # | Prueba | Tipo | HU principal / secundaria | Justificación |
 |---|---|---|---|---|
@@ -290,16 +300,3 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 | 7 | **Guardado y carga de checkpoints** | Integración | **HU-RF-9** | Confirma que el entrenamiento pueda reanudarse restaurando `model`, `optimizer`, `epoch` y `step`. Es clave para robustez práctica del pipeline. |
 
 </body></html>
-
-### Judge
-
-| Funcionalidad | Tipo de Prueba | Justificación |
-|---|---|---|
-| `SingleJudgeOut` – valida scores 1–5, truncamiento de `issues`/`suggestions` a 3, y `one_sentence_summary` no vacío | Unitaria con `parametrize` | Modelo Pydantic puro sin dependencias externas. `parametrize` cubre los 4 scores en valores frontera (0 y 6) sin duplicar código. Se valida truncamiento a 3 elementos, rechazo de summary vacío/whitespace, stripping de espacios, `extra="forbid"` y valores por defecto de listas. |
-| `OllamaConfig` – valores por defecto y validadores de URL y temperatura | Unitaria | Modelo Pydantic puro. Verifica defaults críticos (`url`, `max_retries`, `temperature`, `seed`, `ollama_format`), rechazo de URLs sin `http://`/`https://`, temperatura fuera de rango (>2.0) y campos extra prohibidos. |
-| `parse_input_item` – parsing de diccionarios crudos a `SingleInput` | Unitaria | Función pura. Verifica el happy path, ausencia de `question` o `answer`, dict vacío, y que campos extra se ignoren gracias a `ConfigDict(extra="ignore")`. |
-| `OllamaClient.extract_json` – extracción de JSON desde texto crudo del LLM | Unitaria | Función pura. Cubre JSON limpio, JSON envuelto en texto, markdown fences, JSON anidado, string vacío y ausencia total de JSON. Crítica porque los LLMs frecuentemente devuelven texto alrededor del JSON válido. |
-| `Judge._format_result` – mapeo de scores a labels y cálculo de `weighted_score` | Unitaria (mock del client) | Verifica presencia de las 12 claves del resultado, correspondencia label↔score según los diccionarios, cálculo correcto del weighted score con los pesos definidos, y casos frontera (todos 1 → 1.0, todos 5 → 5.0). |
-| `Judge.evaluate_single` – flujo completo de evaluación con reintentos | Unitaria (mock del client) | Cubre: éxito en primer intento, selección de formato `schema` vs `json`, reintento tras fallo en `extract_json`, reintentos agotados que retornan `({}, error)`, mensaje de corrección añadido al historial, propagación de campos opcionales (`reference`, `context`, `key_points`) al prompt, y `ValidationError` por score fuera de rango que dispara reintento. |
-
- 
