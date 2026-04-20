@@ -291,7 +291,7 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 
 
 ---
-### Destilación 
+### Destilación (Official branch - Distillation) 
 
 | Funcionalidad | Tipo de Prueba | HU principal / secundaria | Justificación |
 |---|---|---|---|
