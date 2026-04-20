@@ -299,4 +299,17 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 | 6 | **Cálculo correcto de la pérdida de destilación** | Unitaria | **HU-RF-9**, **HU-RF-13** | Es la lógica central del entrenamiento del student. Valida la mezcla entre soft targets y, si aplica, hard targets según `alpha` y `temperature`. |
 | 7 | **Guardado y carga de checkpoints** | Integración | **HU-RF-9** | Confirma que el entrenamiento pueda reanudarse restaurando `model`, `optimizer`, `epoch` y `step`. Es clave para robustez práctica del pipeline. |
 
+---
+### Destilación 
+
+| Funcionalidad | Tipo de Prueba | HU principal / secundaria | Justificación |
+|---|---|---|---|
+| `prepare_teacher_prompt()` — Preparación del prompt del teacher con y sin RAG | Unitaria con mock | **HU-RF-12**, **HU-RF-10**, **HU-RF-13** | Verifica que la función exija una `instruction` válida, active recuperación solo cuando `use_rag_for_teacher=True`, use `build_rag_prompt()` cuando existan contextos recuperados y haga fallback a `build_prompt()` cuando no haya contextos o falle el retrieval. |
+| `generate_distillation_jsonl()` — Generación del dataset supervisado de destilación | Integración ligera | **HU-RF-8**, **HU-RF-13** | Valida que se genere un archivo JSONL correcto a partir de `processed.json`, y que cada registro contenga los campos esperados: `id`, `instruction`, `prompt`, `used_rag`, `retrieved_contexts`, `teacher_output` y `logits`. |
+| `generate_distillation_jsonl()` — Clamping de logits y normalización de respuesta vacía | Unitaria con mock | **HU-RF-8**, **HU-RF-13** | Asegura que los logits del teacher se limiten al rango `[-10, 10]` antes de almacenarse y que, si la generación del teacher produce una respuesta vacía, se sustituya por `[EMPTY_RESPONSE]` para evitar ejemplos inválidos. |
+| `DistillationDataset.__getitem__()` — Construcción del ejemplo de entrenamiento para el student | Unitaria | **HU-RF-8**, **HU-RF-9** | Comprueba que cada muestra combine correctamente `prompt + teacher_output`, genere `input_ids`, `attention_mask`, `teacher_logits` y `response_mask`, y que los logits del teacher sean truncados o rellenados a `max_len` sin romper dimensiones. |
+| `train_student()` — Validación de compatibilidad de vocabulario y cálculo de pérdida dual | Unitaria con mock | **HU-RF-8**, **HU-RF-9**, **HU-RF-13** | Verifica que el entrenamiento falle explícitamente si el vocabulario del teacher y del student no coincide, y que la pérdida total combine correctamente `soft_loss` (KL divergence) y `hard_loss` (cross entropy) según `alpha` y `temperature`. |
+| `train_student()` — Guardado periódico y reanudación desde checkpoint | Integración | **HU-RF-9**, **HU-RF-13** | Confirma que, si existe un checkpoint previo, se restauren `model`, `optimizer`, `epoch` y `step`, y que durante el entrenamiento se guarden checkpoints según `save_steps` sin pérdida del estado de entrenamiento. |
+| `main()` — Orquestación completa del pipeline baseline de destilación | Integración / smoke test | **HU-RF-7**, **HU-RF-13** | Valida el flujo completo del pipeline: creación de directorios, semilla, autenticación, procesamiento del dataset, carga de modelos, generación del JSONL destilado, liberación del teacher y entrenamiento del student en el orden esperado. |
+
 </body></html>
