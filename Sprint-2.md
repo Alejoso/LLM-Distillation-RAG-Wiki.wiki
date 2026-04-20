@@ -276,4 +276,17 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 
 <img width="2559" height="300" alt="image" src="https://github.com/user-attachments/assets/02e96f52-3512-4080-9ffd-cc7330285f12" />
 
+<html><head></head><body>
+# | Prueba | Tipo | HU principal / secundaria | Justificación
+-- | -- | -- | -- | --
+1 | Conmutación del teacher con y sin RAG | Unitaria con mock | HU-RF-13, HU-RF-10, HU-RF-12 | Valida que el pipeline realmente cambie entre teacher base y teacher con recuperación. Esta prueba toca directamente el corazón experimental del proyecto.
+2 | Construcción correcta del prompt del teacher | Unitaria | HU-RF-12, HU-RF-8 | Garantiza que el prompt se arme con el formato correcto, sin mezclar instrucción, contexto y respuesta. Si el prompt está mal, la supervisión del teacher también lo está.
+3 | Estructura válida de train.jsonl | Integración ligera | HU-RF-8, HU-RF-7, HU-RF-13 | Verifica que cada ejemplo destilado tenga la estructura mínima esperada (id, prompt, teacher_output, logits) y que el pipeline produzca artefactos consistentes.
+4 | Clamping correcto de logits | Unitaria | HU-RF-8, HU-RF-13 | Asegura que los logits queden dentro del rango definido antes de guardarse. Esto protege estabilidad numérica y calidad de supervisión.
+5 | Carga correcta en DistillationDataset | Unitaria | HU-RF-6, HU-RF-7, HU-RF-9 | Comprueba que el dataset lea train.jsonl, tokenice correctamente y entregue tensores con formato compatible con entrenamiento.
+6 | Cálculo correcto de la pérdida de destilación | Unitaria | HU-RF-9, HU-RF-13 | Es la lógica central del entrenamiento del student. Valida la mezcla entre soft targets y, si aplica, hard targets según alpha y temperature.
+7 | Guardado y carga de checkpoints | Integración | HU-RF-9 | Confirma que el entrenamiento pueda reanudarse restaurando model, optimizer, epoch y step. Es clave para robustez práctica del pipeline.
+
+</body></html>
+
  
