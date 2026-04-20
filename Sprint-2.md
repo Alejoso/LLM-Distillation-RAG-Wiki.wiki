@@ -277,7 +277,9 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 <img width="2559" height="300" alt="image" src="https://github.com/user-attachments/assets/02e96f52-3512-4080-9ffd-cc7330285f12" />
 
 <html><head></head><body>
-# | Prueba | Tipo | HU principal / secundaria | Justificación
+
+
+| Prueba | Tipo | HU principal / secundaria | Justificación
 -- | -- | -- | -- | --
 1 | Conmutación del teacher con y sin RAG | Unitaria con mock | HU-RF-13, HU-RF-10, HU-RF-12 | Valida que el pipeline realmente cambie entre teacher base y teacher con recuperación. Esta prueba toca directamente el corazón experimental del proyecto.
 2 | Construcción correcta del prompt del teacher | Unitaria | HU-RF-12, HU-RF-8 | Garantiza que el prompt se arme con el formato correcto, sin mezclar instrucción, contexto y respuesta. Si el prompt está mal, la supervisión del teacher también lo está.
