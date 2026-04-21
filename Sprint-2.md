@@ -262,6 +262,11 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 | `remove_metadata_lines` – elimina líneas de metadata del cuerpo del texto extraído | Unitaria | Función pura. Las pruebas verifican la eliminación de líneas de source y subtipo, la conservación del contenido no relacionado y el manejo de entradas vacías. |
 | `strip_unwanted_elements` – elimina elementos de UI de un objeto BeautifulSoup | Unitaria | Se prueba usando strings HTML en memoria, sin necesidad de leer archivos reales. Las pruebas cubren etiquetas script/style, elementos ocultos, bloques TOC y la conservación del contenido real. |
 
+### Imagen pruebas
+
+<img alt="image" src="https://github.com/user-attachments/assets/75b66507-0527-4c11-bdc1-7db73945e00c" />
+
+
 ### RAG
  
 | Funcionalidad | Tipo de Prueba | Justificación |
