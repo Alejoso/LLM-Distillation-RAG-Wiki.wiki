@@ -64,7 +64,7 @@ Finalmente, se incorpora un rubro de imprevistos equivalente al 10% del total de
 | Servidor / Máquina de despliegue | $45.900 |
 | Dominio web | $65.000 |
 | Publicidad base continua | $300.000 |
-| **TOTAL COSTOS FIJOS** | **$4.578.900** |
+| **TOTAL COSTOS FIJOS** | **$8.332.900** |
 
 ### 1.2.2 Costos Variables
 
