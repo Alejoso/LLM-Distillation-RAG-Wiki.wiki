@@ -1,3 +1,5 @@
+
+
 # Sprint 2
 
 # 1. Finanzas
@@ -302,5 +304,10 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 | `train_student()` — Validación de compatibilidad de vocabulario y cálculo de pérdida dual | Unitaria con mock | **HU-RF-8**, **HU-RF-9**, **HU-RF-13** | Verifica que el entrenamiento falle explícitamente si el vocabulario del teacher y del student no coincide, y que la pérdida total combine correctamente `soft_loss` (KL divergence) y `hard_loss` (cross entropy) según `alpha` y `temperature`. |
 | `train_student()` — Guardado periódico y reanudación desde checkpoint | Integración | **HU-RF-9**, **HU-RF-13** | Confirma que, si existe un checkpoint previo, se restauren `model`, `optimizer`, `epoch` y `step`, y que durante el entrenamiento se guarden checkpoints según `save_steps` sin pérdida del estado de entrenamiento. |
 | `main()` — Orquestación completa del pipeline baseline de destilación | Integración / smoke test | **HU-RF-7**, **HU-RF-13** | Valida el flujo completo del pipeline: creación de directorios, semilla, autenticación, procesamiento del dataset, carga de modelos, generación del JSONL destilado, liberación del teacher y entrenamiento del student en el orden esperado. |
+
+### Imagen pruebas
+
+<img width="776" height="661" alt="image" src="https://github.com/user-attachments/assets/9ed6a3b7-917a-4305-9d68-96c3e3a879af" />
+
 
 </body></html>
