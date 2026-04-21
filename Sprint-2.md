@@ -305,7 +305,7 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 | `train_student()` — Guardado periódico y reanudación desde checkpoint | Integración | **HU-RF-9**, **HU-RF-13** | Confirma que, si existe un checkpoint previo, se restauren `model`, `optimizer`, `epoch` y `step`, y que durante el entrenamiento se guarden checkpoints según `save_steps` sin pérdida del estado de entrenamiento. |
 | `main()` — Orquestación completa del pipeline baseline de destilación | Integración / smoke test | **HU-RF-7**, **HU-RF-13** | Valida el flujo completo del pipeline: creación de directorios, semilla, autenticación, procesamiento del dataset, carga de modelos, generación del JSONL destilado, liberación del teacher y entrenamiento del student en el orden esperado. |
 
-### Imagen pruebas
+### Imagen pruebas destilación
 
 <img width="776" height="661" alt="image" src="https://github.com/user-attachments/assets/9ed6a3b7-917a-4305-9d68-96c3e3a879af" />
 
