@@ -251,16 +251,16 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 
 ### Datasets-experiment
 
-| Funcionalidad | Tipo de Prueba | Justificación |
-|---|---|---|
-| `short_lines_ratio` – calcula el ratio de líneas con 3 o menos caracteres | Unitaria | Función pura con salida determinista. Las pruebas unitarias verifican ratios exactos para texto limpio, sucio y vacío sin dependencias externas. |
-| `fragmented_words_ratio` – detecta palabras fragmentadas por OCR como "A R T I C U L O" | Unitaria | Función pura. Las pruebas confirman que el ratio es 0 para texto normal y mayor a 0 cuando hay palabras fragmentadas. |
-| `header_integrity_ratio` – valida encabezados legales (Artículo, Parágrafo, Capítulo) | Unitaria | Función pura basada en regex. Las pruebas verifican la detección de encabezados válidos y el retorno de 0 cuando no hay estructura legal. |
-| `classify_score` – clasifica un puntaje en HIGH / MEDIUM / LOW / DEFECTIVE | Unitaria con parametrize | La misma lógica aplica a múltiples valores de frontera. `@pytest.mark.parametrize` ejecuta el test una vez por cada frontera sin duplicar código. |
-| `compute_quality_score` – pipeline completo de puntaje de calidad | Unitaria | Combina las tres métricas anteriores en un solo resultado. Las pruebas verifican la estructura del resultado, categorías válidas, rango del puntaje y que texto limpio siempre puntúe más alto que texto sucio. |
-| `normalize_body` – limpia texto crudo extraído de HTML (más de 40 reglas regex) | Unitaria | Función pura agrupada por categoría de regla (espacios, estructura legal, decimales, listas, puntuación). Cada categoría se prueba de forma independiente para aislar fallos. |
-| `remove_metadata_lines` – elimina líneas de metadata del cuerpo del texto extraído | Unitaria | Función pura. Las pruebas verifican la eliminación de líneas de source y subtipo, la conservación del contenido no relacionado y el manejo de entradas vacías. |
-| `strip_unwanted_elements` – elimina elementos de UI de un objeto BeautifulSoup | Unitaria | Se prueba usando strings HTML en memoria, sin necesidad de leer archivos reales. Las pruebas cubren etiquetas script/style, elementos ocultos, bloques TOC y la conservación del contenido real. |
+| Funcionalidad | Tipo de Prueba | HU principal / secundaria | Justificación |
+|---|---|---|---|
+| `short_lines_ratio` – calcula el ratio de líneas con 3 o menos caracteres | Unitaria | **HU-RF-5**, **HU-RF-6** | Función pura con salida determinista. Las pruebas unitarias verifican ratios exactos para texto limpio, sucio y vacío sin dependencias externas. |
+| `fragmented_words_ratio` – detecta palabras fragmentadas por OCR como "A R T I C U L O" | Unitaria | **HU-RF-5**, **HU-RF-6** | Función pura. Las pruebas confirman que el ratio es 0 para texto normal y mayor a 0 cuando hay palabras fragmentadas. |
+| `header_integrity_ratio` – valida encabezados legales (Artículo, Parágrafo, Capítulo) | Unitaria | **HU-RF-5**, **HU-RF-6** | Función pura basada en regex. Las pruebas verifican la detección de encabezados válidos y el retorno de 0 cuando no hay estructura legal. |
+| `classify_score` – clasifica un puntaje en HIGH / MEDIUM / LOW / DEFECTIVE | Unitaria con parametrize | **HU-RF-2**, **HU-RF-5** | La misma lógica aplica a múltiples valores de frontera. `@pytest.mark.parametrize` ejecuta el test una vez por cada frontera sin duplicar código. |
+| `compute_quality_score` – pipeline completo de puntaje de calidad | Unitaria | **HU-RF-2**, **HU-RF-5**, **HU-RF-6** | Combina las tres métricas anteriores en un solo resultado. Las pruebas verifican la estructura del resultado, categorías válidas, rango del puntaje y que texto limpio siempre puntúe más alto que texto sucio. |
+| `normalize_body` – limpia texto crudo extraído de HTML (más de 40 reglas regex) | Unitaria | **HU-RF-6** | Función pura agrupada por categoría de regla (espacios, estructura legal, decimales, listas, puntuación). Cada categoría se prueba de forma independiente para aislar fallos. |
+| `remove_metadata_lines` – elimina líneas de metadata del cuerpo del texto extraído | Unitaria | **HU-RF-6** | Función pura. Las pruebas verifican la eliminación de líneas de source y subtipo, la conservación del contenido no relacionado y el manejo de entradas vacías. |
+| `strip_unwanted_elements` – elimina elementos de UI de un objeto BeautifulSoup | Unitaria | **HU-RF-6** | Se prueba usando strings HTML en memoria, sin necesidad de leer archivos reales. Las pruebas cubren etiquetas script/style, elementos ocultos, bloques TOC y la conservación del contenido real. |
 
 ### Imagen pruebas
 
