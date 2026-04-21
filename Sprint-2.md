@@ -64,7 +64,7 @@ Finalmente, se incorpora un rubro de imprevistos equivalente al 10% del total de
 | Servidor / Máquina de despliegue | $45.900 |
 | Dominio web | $65.000 |
 | Publicidad base continua | $300.000 |
-| **TOTAL COSTOS FIJOS** | **$8.332.900** |
+| **TOTAL COSTOS FIJOS** | **$4.578.900** |
 
 ### 1.2.2 Costos Variables
 
@@ -277,6 +277,8 @@ El usuario debe observar los gráficos y elementos visuales del panel. Luego, in
 | `Reranker.rerank_similarity_results()` — Reordenamiento y selección de top-k chunks | Unitaria (con mock) | Es la lógica central del reranker: recibe resultados de similaridad, los re-evalúa con el modelo BGE y retorna los mejores `top_k` ordenados por `rerank_score`. Se mockea únicamente `compute_score()` para aislar la lógica de ordenamiento y slicing, que es lo que realmente se quiere testear. Se verifican: el orden correcto, el respeto del parámetro `top_k`, y la preservación de metadata y scores originales. |
 | `Reranker.rerank_similarity_results()` — Construcción de pares query-passage | Unitaria (con mock) | Valida que los pares `[query, passage]` enviados al modelo de reranking sean los correctos. Un error en la formación de estos pares produciría scores incorrectos sin levantar excepciones, haciendo el bug difícil de detectar en producción. Se verifica con `assert_called_once_with()`. |
 | `Reranker.rerank_similarity_results()` — Casos límite (lista vacía, top_k > resultados, scores iguales) | Unitaria (con mock) | Protege contra edge cases del pipeline: cuando no hay resultados de similaridad (debe retornar `[]` sin llamar al modelo), cuando `top_k` excede la cantidad de documentos (no debe crashear), y cuando todos los scores son iguales (no debe perder documentos). Estos escenarios ocurren en producción cuando las queries no tienen buena cobertura en la base vectorial. |
+
+<img width="2454" height="500" alt="image" src="https://github.com/user-attachments/assets/e2b5b859-e91f-4871-a897-868fc9377b27" />
 
 
 </body></html>
