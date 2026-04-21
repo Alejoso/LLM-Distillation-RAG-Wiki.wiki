@@ -134,7 +134,7 @@ R3 | Filtración de información | Implementar control de acceso estricto a los
 R4 | Baja captación de clientes | Desarrollar pilotos controlados gratuitos o casos de estudio muy específicos mostrando las métricas de rendimiento (precisión y latencia) del modelo destilado frente al baseline para generar confianza inmediata en los primeros adaptadores. |
 R5 | Entrada de competencia fuerte | Enfocar el modelo destilado apoyado por RAG en un nicho de dominio específico y especializado, donde la competencia generalista no tenga el mismo contexto, acelerando el momento de lanzar el producto al mercado con un Producto Mínimo Viable. |
 R6 | Baja generación de leads | Optimizar la estrategia de difusión creando contenido técnico de valor para atraer clientes interesados en optimización. |
-R7 | Desviación en costos del proyecto | Configurar alertas de facturación estrictas en la nube. Optimizar el uso de recursos utilizando instancias Spot para tareas de entrenamiento que no requieran alta disponibilidad, y limitar/monitorear la cantidad de tokens enviados al modelo profesor. |
+R7 | Desviación en costos del proyecto | Configurar alertas de facturación estrictas en la nube. Optimizar el uso de recursos utilizando instancias Spot para tareas que no requieran alta disponibilidad, y limitar/monitorear la cantidad de tokens enviados al modelo profesor. |
 
 ---
 # Protocolo Pruebas de Usabilidad
