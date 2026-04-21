@@ -59,7 +59,7 @@ Finalmente, se incorpora un rubro de imprevistos equivalente al 10% del total de
 
 | Rubro | Valor mensual |
 |---|---:|
-| Honorarios equipo base (4 personas - dedicación parcial) | $4.000.000 |
+| Honorarios equipo base (4 personas - dedicación parcial) | $7.754.000 |
 | Plan Pro Google Colab (4 licencias) | $168.000 |
 | Servidor / Máquina de despliegue | $45.900 |
 | Dominio web | $65.000 |
