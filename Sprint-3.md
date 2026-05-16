@@ -30,7 +30,7 @@ El usuario valoró muy positivamente el aspecto visual de la aplicación. Los co
 
 # 4.1 Evidencias del encuentro
 
-<img width="1280" height="960" alt="image" src="https://github.com/user-attachments/assets/383ab409-16d0-4530-8f3b-0b4a7075f5d6" />
+<img width="700" height="960" alt="image" src="https://github.com/user-attachments/assets/383ab409-16d0-4530-8f3b-0b4a7075f5d6" />
 <img width="1280" height="960" alt="image" src="https://github.com/user-attachments/assets/4abbf2c5-13b2-49fc-aa3b-7aea22426a63" />
 <img width="1280" height="960" alt="image" src="https://github.com/user-attachments/assets/a014c37f-f845-4949-98df-5ab3e7fcebbc" />
 
