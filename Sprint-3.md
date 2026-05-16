@@ -1,8 +1,8 @@
 # 3. Protocolo
 
-Se ejecutaron las cinco tareas correspondientes a cada hipótesis: navegación libre (H1), interacción con el playground para comparar modelos (H2), interpretación del panel de métricas (H3), explicación del propósito del experimento (H4) y evaluación de los elementos visuales (H5). El usuario completó cada una de ellas en el orden establecido.
-
 Se reclutó a un estudiante de ingeniería de sistemas de EAFIT completamente ajeno al proyecto, lo cual se alinea con los perfiles anteriormente propuestos: alguien con formación técnica e interés por el machine learning pero sin conocimiento previo del experimento. Esto garantiza que la evaluación mide la capacidad real de la interfaz para comunicar su contenido sin contexto externo.
+
+Se ejecutaron las cinco tareas correspondientes a cada hipótesis: navegación libre (H1), interacción con el playground para comparar modelos (H2), interpretación del panel de métricas (H3), explicación del propósito del experimento (H4) y evaluación de los elementos visuales (H5). El usuario completó cada una de ellas en el orden establecido.
 
 Las preguntas post-tarea definidas en el protocolo (escalas Likert y preguntas abiertas) se aplicaron. Los hallazgos reportados corresponden directamente a las dimensiones que el protocolo buscaba medir.
 
