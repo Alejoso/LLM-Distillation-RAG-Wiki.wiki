@@ -1,3 +1,141 @@
+
+
+# 1. Introducción
+
+En el presente documento se presenta el planteamiento de la sección 6: viabilidad del proyecto. Este apartado tiene como objetivo determinar si el proyecto es viable técnica, operativa y financieramente, tomando como base la información desarrollada en los sprints anteriores, especialmente el presupuesto de pre-operación, el presupuesto de operación, los costos variables, los riesgos identificados y los avances técnicos del sistema.
+
+# 2. Viabilidad del Proyecto
+
+## 2.1 Análisis
+
+A partir de la información construida en los sprints anteriores, el proyecto puede considerarse viable desde tres dimensiones principales: técnica, operativa y financiera. Para sustentar esta afirmación, se parte del presupuesto de pre-operación, del presupuesto mensual de operación, de los costos variables por cliente y de una estimación conservadora de ingresos por servicio prestado.
+
+El presupuesto de pre-operación estimado para poner en marcha el proyecto fue de **\$13.801.150**. Este valor corresponde a la inversión inicial necesaria para desarrollar el producto mínimo viable, validar el servicio, cubrir herramientas digitales, registrar la marca, construir una presencia comercial inicial y contemplar un margen de imprevistos.
+
+En cuanto a la operación mensual, se identificaron los siguientes costos fijos:
+
+### 2.1.1 Costos Fijos
+
+| Rubro | Valor mensual |
+|---|---:|
+| Honorarios equipo base (4 personas - dedicación parcial) | \$4.000.000 |
+| Plan Pro Google Colab (4 licencias) | \$168.000 |
+| Servidor / Máquina de despliegue | \$45.900 |
+| Dominio web | \$65.000 |
+| Publicidad base continua | \$300.000 |
+| **TOTAL COSTOS FIJOS** | **\$4.578.900** |
+
+### 2.1.2 Costos Variables
+
+| Rubro | Valor por cliente |
+|---|---:|
+| Transporte para adquisición de cliente (4 trayectos) | \$17.200 |
+| Costo de adquisición por cliente (publicidad adicional) | \$10.000 |
+| Consumo adicional de cómputo (según uso) | \$5.000 |
+| Tiempo operativo por cliente (soporte y ajustes) | \$30.000 |
+| **TOTAL VARIABLE POR CLIENTE** | **\$62.200** |
+
+Con base en estos valores, se observa que la estructura de costos del proyecto es relativamente liviana. Los costos variables representan un valor bajo frente al posible ingreso por cliente, lo cual permite que el margen de contribución sea alto una vez se cubren los costos fijos. El rubro más importante corresponde a los honorarios del equipo base, que representan aproximadamente el **87,36%** de los costos fijos mensuales. Por esta razón, uno de los principales factores de viabilidad consiste en que los integrantes del equipo participen inicialmente como socios fundadores, combinando una remuneración controlada con una expectativa de retorno futuro asociada al crecimiento del negocio.
+
+### 2.1.3 Análisis de Retorno
+
+Para evaluar la viabilidad financiera se plantea un escenario base en el que el servicio tenga un ingreso promedio de **\$1.200.000 por cliente atendido**. Este valor se toma como una estimación inicial para un servicio especializado de destilación de modelos, análisis comparativo y acompañamiento técnico para pequeñas y medianas empresas.
+
+El margen de contribución por cliente se calcula como la diferencia entre el ingreso promedio por cliente y el costo variable por cliente.
+
+$$
+MC = I - CV
+$$
+
+Donde:
+
+- **MC** corresponde al margen de contribución por cliente.
+- **I** corresponde al ingreso promedio por cliente.
+- **CV** corresponde al costo variable por cliente.
+
+Aplicando los valores estimados:
+
+$$
+MC = 1.200.000 - 62.200 = 1.137.800
+$$
+
+Por lo tanto, el margen de contribución estimado por cliente es de **\$1.137.800**.
+
+El punto de equilibrio indica cuántos clientes mensuales se necesitan para cubrir los costos fijos de operación.
+
+$$
+PE = \frac{CF}{MC}
+$$
+
+Donde:
+
+- **PE** corresponde al punto de equilibrio.
+- **CF** corresponde a los costos fijos mensuales.
+- **MC** corresponde al margen de contribución por cliente.
+
+Aplicando los valores estimados:
+
+$$
+PE = \frac{4.578.900}{1.137.800} = 4,02
+$$
+
+Esto significa que el proyecto necesita aproximadamente **5 clientes mensuales** para cubrir sus costos operativos. A partir del sexto cliente, el proyecto empieza a generar utilidad operativa mensual.
+
+| Clientes mensuales | Ingresos | Costos totales | Utilidad operativa |
+|---:|---:|---:|---:|
+| 5 clientes | \$6.000.000 | \$4.889.900 | \$1.110.100 |
+| 6 clientes | \$7.200.000 | \$4.952.100 | \$2.247.900 |
+| 8 clientes | \$9.600.000 | \$5.076.500 | \$4.523.500 |
+| 10 clientes | \$12.000.000 | \$5.200.900 | \$6.799.100 |
+
+Bajo este escenario, si el proyecto logra atender 10 clientes mensuales, generaría una utilidad operativa aproximada de **\$6.799.100 al mes**. Comparando esta utilidad con la inversión inicial de pre-operación, el tiempo estimado de recuperación sería el siguiente:
+
+$$
+TR = \frac{I_0}{UOM}
+$$
+
+Donde:
+
+- **TR** corresponde al tiempo de recuperación de la inversión.
+- **I₀** corresponde a la inversión inicial de pre-operación.
+- **UOM** corresponde a la utilidad operativa mensual.
+
+Para un escenario de 10 clientes mensuales:
+
+$$
+TR = \frac{13.801.150}{6.799.100} = 2,03
+$$
+
+Por lo tanto, en este escenario la inversión inicial podría recuperarse en aproximadamente **2 meses**. Incluso en un escenario más moderado de 6 clientes mensuales, la utilidad operativa sería de aproximadamente **\$2.247.900**, permitiendo recuperar la inversión inicial en cerca de **6 meses**.
+
+### 2.1.4 Escenarios Financieros
+
+Con el fin de evaluar la sensibilidad del proyecto frente al precio promedio cobrado por cliente, se presentan tres escenarios: conservador, base y favorable.
+
+| Escenario | Ingreso por cliente | Margen por cliente | Punto de equilibrio | Utilidad con 10 clientes |
+|---|---:|---:|---:|---:|
+| Conservador | \$900.000 | \$837.800 | 6 clientes | \$3.799.100 |
+| Base | \$1.200.000 | \$1.137.800 | 5 clientes | \$6.799.100 |
+| Favorable | \$1.500.000 | \$1.437.800 | 4 clientes | \$9.799.100 |
+
+El análisis muestra que incluso en un escenario conservador, con un ingreso promedio de **\$900.000 por cliente**, el proyecto alcanza su punto de equilibrio con aproximadamente 6 clientes mensuales. Esto indica que el modelo tiene una barrera de sostenibilidad relativamente baja, siempre que se logre una captación comercial mínima y constante.
+
+Desde el punto de vista técnico, la viabilidad también es positiva. Durante los sprints anteriores se avanzó en componentes clave del sistema, incluyendo el procesamiento de datasets, el módulo de RAG, el sistema de evaluación mediante juez automático y el flujo de destilación. Además, se plantearon pruebas automáticas para validar funciones críticas del sistema, lo cual reduce el riesgo de fallos técnicos durante la operación.
+
+Desde el punto de vista operativo, el proyecto no requiere infraestructura física propia ni una inversión elevada en activos fijos. La operación puede ejecutarse principalmente mediante herramientas en la nube, trabajo remoto, servidores de bajo costo y plataformas de cómputo escalables. Esto permite que el negocio crezca de manera progresiva sin asumir grandes compromisos financieros desde el inicio.
+
+No obstante, el principal riesgo financiero se encuentra en el crecimiento de la nómina. A medida que aumente la complejidad de los proyectos y la experiencia del equipo, los honorarios podrían incrementarse. Para mitigar este riesgo, se propone que los integrantes iniciales actúen como socios fundadores, aceptando una remuneración moderada en la etapa temprana y concentrando el retorno económico en las utilidades futuras del negocio.
+
+# 2.2 Conclusión
+
+Se concluye que el proyecto sí es viable desde una perspectiva técnica, operativa y financiera. Técnicamente, el equipo ya cuenta con una base funcional del sistema, pruebas automáticas planteadas y una arquitectura orientada a la comparación entre modelos destilados con y sin RAG. Operativamente, el negocio puede funcionar con una estructura liviana, apoyada en herramientas digitales, trabajo remoto y servicios de cómputo escalables.
+
+Financieramente, el proyecto muestra una relación favorable entre costos fijos, costos variables e ingresos potenciales. Con un ingreso promedio estimado de **\$1.200.000 por cliente**, el punto de equilibrio se alcanza con aproximadamente **5 clientes mensuales**. A partir de ese punto, el negocio empieza a generar utilidad operativa. En un escenario base de 10 clientes mensuales, la utilidad estimada sería de **\$6.799.100**, permitiendo recuperar la inversión inicial de pre-operación en aproximadamente **2 meses**.
+
+Adicionalmente, el enfoque hacia pequeñas y medianas empresas representa una oportunidad importante, ya que muchas soluciones avanzadas de inteligencia artificial suelen estar dirigidas a grandes compañías. Esto deja un espacio atractivo para ofrecer servicios especializados, más accesibles y adaptados a las necesidades de empresas medianas o pequeñas que buscan incorporar inteligencia artificial sin asumir los costos de una solución corporativa de gran escala.
+
+Por lo anterior, el proyecto se considera viable, siempre que se cumplan tres condiciones principales: mantener controlados los costos fijos, validar comercialmente el servicio con clientes reales y sostener una captación mínima de entre 5 y 6 clientes mensuales durante la etapa inicial.
+
 # 3. Protocolo
 
 Se reclutó a un estudiante de ingeniería de sistemas de EAFIT completamente ajeno al proyecto, lo cual se alinea con los perfiles anteriormente propuestos: alguien con formación técnica e interés por el machine learning pero sin conocimiento previo del experimento. Esto garantiza que la evaluación mide la capacidad real de la interfaz para comunicar su contenido sin contexto externo.
