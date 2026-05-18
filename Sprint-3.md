@@ -274,19 +274,6 @@ Tras ejecutar el Juez, la interfaz se actualizará para mostrar un panel de mét
 </ul>
 <hr>
 <h2>Preparación de Artefactos</h2>
-<h3>Descompresión de archivos</h3>
-<p>Los artefactos del proyecto se distribuyeron en dos archivos comprimidos:</p>
-<pre><code class="language-bash"># Archivo comprimido con gzip
-tar -xzvf distillrag.tar.gz
-
-# Archivo solo empaquetado (sin compresión)
-tar -xvf modelo.tar
-</code></pre>
-<p><strong>Notas:</strong></p>
-<ul>
-<li>La flag <code>-z</code> solo se usa con archivos <code>.tar.gz</code> (compresión gzip).</li>
-<li><code>-x</code> extrae, <code>-v</code> muestra el progreso y <code>-f</code> indica el nombre del archivo.</li>
-</ul>
 <h3>Ubicación del modelo</h3>
 <p>El modelo destilado quedó descomprimido en:</p>
 <pre><code>/home/alejo/ServidorP2/final_model 2
