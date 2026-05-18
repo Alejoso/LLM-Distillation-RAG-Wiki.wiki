@@ -220,6 +220,9 @@ Tras ejecutar el Juez, la interfaz se actualizará para mostrar un panel de mét
 
 <img width="1440" height="809" alt="Screenshot 2026-05-18 at 10 43 18 AM" src="https://github.com/user-attachments/assets/56abd889-8a90-4753-9236-47c79feebdf3" />
 
+---
+
+Video demostrativo: https://youtu.be/m_5zkyW8EdY
 
 # 6. Documentación del despliegue
   
