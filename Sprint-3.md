@@ -274,12 +274,6 @@ Tras ejecutar el Juez, la interfaz se actualizará para mostrar un panel de mét
 </ul>
 <hr>
 <h2>Preparación de Artefactos</h2>
-<h3>Ubicación del modelo</h3>
-<p>El modelo destilado quedó descomprimido en:</p>
-<pre><code>/home/alejo/ServidorP2/final_model 2
-</code></pre>
-<p>Esta ruta es importante porque será montada como volumen dentro del contenedor.</p>
-<hr>
 <h2>Configuración de Ollama en el Host</h2>
 <p>La aplicación dentro del contenedor consume un modelo a través de Ollama, que debe estar corriendo en el host y accesible desde la red de Docker.</p>
 <h3>Verificar el estado del servicio</h3>
