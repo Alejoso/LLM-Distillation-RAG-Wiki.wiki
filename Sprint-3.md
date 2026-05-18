@@ -225,11 +225,6 @@ Tras ejecutar el Juez, la interfaz se actualizará para mostrar un panel de mét
 
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Documentación del Despliegue: DistillRAG</h1>
-<p><strong>Proyecto:</strong> LLM-Distillation-RAG
-<strong>Autor:</strong> Alejo
-<strong>Universidad:</strong> EAFIT
-<strong>Fecha:</strong> Mayo 2026</p>
 <hr>
 <h2>Resumen</h2>
 <p>Aqui se describe el proceso de despliegue de la aplicación <strong>DistillRAG</strong>, una solución de Retrieval-Augmented Generation (RAG) construida sobre un modelo destilado, expuesta públicamente mediante un túnel HTTPS para facilitar su demostración remota durante la presentación académica.</p>
