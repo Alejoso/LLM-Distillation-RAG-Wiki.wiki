@@ -309,8 +309,8 @@ ollama pull llama3;
 <hr>
 <h2>Ejecución del Contenedor Docker</h2>
 <h3>Comando de ejecución</h3>
-<pre><code class="language-bash">docker run -p 8501:8501 --memory=4g \
-  -v "/home/alejo/ServidorP2/final_model 2:/app/final_model 2" \
+<pre><code class="language-bash">docker run -p 8501:8501 --memory=8g \
+  -v "/home/alejo/ServidorP2/final_model:/app/final_model 2" \
   --add-host=host.docker.internal:host-gateway \
   distillrag
 </code></pre>
