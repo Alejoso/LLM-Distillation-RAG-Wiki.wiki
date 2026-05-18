@@ -341,7 +341,7 @@ docker run -p 8501:8501 --memory=8g \
   distillrag
 ```
  
-### 6.2. Explicación de los parámetros
+### Explicación de los parámetros
  
 | Parámetro | Función |
 |-----------|---------|
@@ -402,7 +402,7 @@ https://<palabras-aleatorias>.trycloudflare.com
  
 Esta URL queda activa mientras el proceso `cloudflared` siga corriendo.
  
-### 7.3. Características del túnel
+### Características del túnel
  
 - HTTPS automático (certificado gestionado por Cloudflare).
 - Soporte nativo para WebSockets (necesario para Streamlit).
