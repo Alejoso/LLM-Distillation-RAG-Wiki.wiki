@@ -225,9 +225,6 @@ Tras ejecutar el Juez, la interfaz se actualizará para mostrar un panel de mét
 
 <html>
 <body>
-<hr>
-<h2>Resumen</h2>
-<p>Aqui se describe el proceso de despliegue de la aplicación <strong>DistillRAG</strong>, una solución de Retrieval-Augmented Generation (RAG) construida sobre un modelo destilado, expuesta públicamente mediante un túnel HTTPS para facilitar su demostración remota durante la presentación académica.</p>
 <p>La arquitectura del despliegue consta de tres componentes principales:</p>
 <ol>
 <li><strong>Contenedor Docker</strong> que ejecuta la interfaz Streamlit y la lógica del pipeline RAG.</li>
