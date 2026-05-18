@@ -222,18 +222,11 @@ Tras ejecutar el Juez, la interfaz se actualizará para mostrar un panel de mét
 
 
 # 6. Documentación del despliegue
-
-<html>
-<body>
-<p>La arquitectura del despliegue consta de tres componentes principales:</p>
-<ol>
-<li><strong>Contenedor Docker</strong> que ejecuta la interfaz Streamlit y la lógica del pipeline RAG.</li>
-<li><strong>Servicio Ollama</strong> corriendo en el host local, que provee la inferencia del modelo de lenguaje.</li>
-<li><strong>Cloudflare Tunnel</strong>, que expone la aplicación local a una URL pública con HTTPS.</li>
-</ol>
-<hr>
-<h2>Arquitectura del Despliegue</h2>
-<pre><code>┌──────────────────────────────────────────────────────────┐
+  
+## Arquitectura del Despliegue
+ 
+```
+┌──────────────────────────────────────────────────────────┐
 │                    Audiencia (Internet)                  │
 └───────────────────────────┬──────────────────────────────┘
                             │ HTTPS
@@ -262,71 +255,161 @@ Tras ejecutar el Juez, la interfaz se actualizará para mostrar un panel de mét
             │   │ 0.0.0.0:11434       │     │
             │   └─────────────────────┘     │
             └───────────────────────────────┘
-</code></pre>
-<hr>
-<h2>Requisitos Previos</h2>
-<ul>
-<li>Ubuntu / WSL2 con Docker instalado y funcional.</li>
-<li>Permisos de superusuario (<code>sudo</code>) para configurar servicios systemd.</li>
-<li>Conexión a Internet estable.</li>
-<li>Imagen Docker <code>distillrag</code> ya construida para arquitectura <code>linux/amd64</code>.</li>
-<li>Archivos del modelo destilado descomprimidos en una ruta accesible.</li>
-</ul>
-<hr>
-<h2>Preparación de Artefactos</h2>
-<h2>Configuración de Ollama en el Host</h2>
-<p>La aplicación dentro del contenedor consume un modelo a través de Ollama, que debe estar corriendo en el host y accesible desde la red de Docker.</p>
-<h3>Verificar el estado del servicio</h3>
-<pre><code class="language-bash">systemctl status ollama
-</code></pre>
-<h3>Exponer Ollama a la red de Docker</h3>
-<p>Por defecto, Ollama solo escucha en <code>127.0.0.1:11434</code>, lo cual impide que el contenedor lo alcance a través de <code>host.docker.internal</code>. Es necesario reconfigurarlo para escuchar en todas las interfaces.</p>
-<pre><code class="language-bash">sudo systemctl edit ollama
-</code></pre>
-<p>En el editor, agregar:</p>
-<pre><code class="language-ini">[Service]
+```
+ 
+---
+ 
+## Requisitos Previos
+ 
+- Ubuntu / WSL2 con Docker instalado y funcional.
+- Permisos de superusuario (`sudo`) para configurar servicios systemd.
+- Conexión a Internet estable.
+- Imagen Docker `distillrag` ya construida para arquitectura `linux/amd64`.
+- Archivos del modelo destilado descomprimidos en una ruta accesible.
+---
+ 
+## Configuración de Ollama en el Host
+ 
+La aplicación dentro del contenedor consume un modelo a través de Ollama, que debe estar corriendo en el host y accesible desde la red de Docker.
+ 
+### Verificar el estado del servicio
+ 
+```bash
+systemctl status ollama
+```
+ 
+### Exponer Ollama a la red de Docker
+ 
+Por defecto, Ollama solo escucha en `127.0.0.1:11434`, lo cual impide que el contenedor lo alcance a través de `host.docker.internal`. Es necesario reconfigurarlo para escuchar en todas las interfaces.
+ 
+```bash
+sudo systemctl edit ollama
+```
+ 
+En el editor, agregar:
+ 
+```ini
+[Service]
 Environment="OLLAMA_HOST=0.0.0.0:11434"
-</code></pre>
-<p>Aplicar los cambios:</p>
-<pre><code class="language-bash">sudo systemctl daemon-reload
+```
+ 
+Aplicar los cambios:
+ 
+```bash
+sudo systemctl daemon-reload
 sudo systemctl restart ollama
-</code></pre>
-<h3>Verificar que escucha correctamente</h3>
-<pre><code class="language-bash">ss -tlnp | grep 11434
-</code></pre>
-<p>Salida esperada:</p>
-<pre><code>LISTEN 0  4096  0.0.0.0:11434  0.0.0.0:*
-</code></pre>
-<h3>Verificar el endpoint</h3>
-<pre><code class="language-bash">curl http://localhost:11434/api/tags
-</code></pre>
-<p>Debe responder con un JSON listando los modelos descargados.</p>
-<h3>Modelos necesarios</h3>
-<p>Verificar y descargar los modelos requeridos por la aplicación:</p>
-<pre><code class="language-bash">ollama list
-ollama pull llama3;
-</code></pre>
-<hr>
-<h2>Ejecución del Contenedor Docker</h2>
-<h3>Comando de ejecución</h3>
-<pre><code class="language-bash">docker run -p 8501:8501 --memory=8g \
+```
+ 
+### Verificar que escucha correctamente
+ 
+```bash
+ss -tlnp | grep 11434
+```
+ 
+Salida esperada:
+```
+LISTEN 0  4096  0.0.0.0:11434  0.0.0.0:*
+```
+ 
+### Verificar el endpoint
+ 
+```bash
+curl http://localhost:11434/api/tags
+```
+ 
+Debe responder con un JSON listando los modelos descargados.
+ 
+### Modelos necesarios
+ 
+Verificar y descargar los modelos requeridos por la aplicación:
+ 
+```bash
+ollama list
+ollama pull llama3
+```
+ 
+---
+ 
+## Ejecución del Contenedor Docker
+ 
+### Comando de ejecución
+ 
+```bash
+docker run -p 8501:8501 --memory=8g \
   -v "/home/alejo/ServidorP2/final_model:/app/final_model 2" \
   --add-host=host.docker.internal:host-gateway \
   distillrag
-</code></pre>
-<h3>Explicación de los parámetros</h3>
-
-Parámetro | Función
--- | --
--p 8501:8501 | Mapea el puerto 8501 del contenedor (Streamlit) al puerto 8501 del host.
---memory=4g | Limita el uso de memoria del contenedor a 4 GB.
--v "ruta_host:ruta_contenedor" | Monta el directorio del modelo desde el host dentro del contenedor.
---add-host=host.docker.internal:host-gateway | Permite al contenedor resolver el host mediante el nombre host.docker.internal, necesario para alcanzar Ollama.
-distillrag | Nombre de la imagen Docker.
-
-
-<hr>
-<h2>Conclusión</h2>
-<p>El despliegue combina contenedorización (Docker), un servicio local de inferencia (Ollama) y un túnel HTTPS gestionado (Cloudflare Tunnel) para lograr una exposición pública rápida, segura y sin costo, adecuada para demostraciones académicas de corta duración. La arquitectura es reproducible en cualquier equipo con Docker y permite separar claramente las responsabilidades de cada componente del sistema.</p></body></html><!--EndFragment-->
-</body>
-</html>
+```
+ 
+### 6.2. Explicación de los parámetros
+ 
+| Parámetro | Función |
+|-----------|---------|
+| `-p 8501:8501` | Mapea el puerto 8501 del contenedor (Streamlit) al puerto 8501 del host. |
+| `--memory=8g` | Limita el uso de memoria del contenedor a 8 GB. |
+| `-v "ruta_host:ruta_contenedor"` | Monta el directorio del modelo desde el host dentro del contenedor. |
+| `--add-host=host.docker.internal:host-gateway` | Permite al contenedor resolver el host mediante el nombre `host.docker.internal`, necesario para alcanzar Ollama. |
+| `distillrag` | Nombre de la imagen Docker. |
+ 
+### Consideraciones sobre la arquitectura
+ 
+La imagen original fue construida para `linux/arm64`.
+ 
+Alternativamente, se puede emular con QEMU, aunque el rendimiento es significativamente menor:
+ 
+```bash
+docker run --privileged --rm tonistiigi/binfmt --install all
+docker run --platform linux/arm64 ...
+```
+ 
+### Verificación local
+ 
+Una vez levantado el contenedor, validar que responde:
+ 
+```bash
+curl http://localhost:8501
+```
+ 
+O abrir en el navegador: `http://localhost:8501`.
+ 
+---
+ 
+## Exposición Pública con Cloudflare Tunnel
+ 
+Para permitir el acceso a la aplicación desde Internet sin configurar IP pública, port forwarding ni certificados SSL manualmente, se utiliza **Cloudflare Tunnel** en modo "quick tunnel".
+ 
+### Instalación de `cloudflared`
+ 
+```bash
+wget https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb
+sudo dpkg -i cloudflared-linux-amd64.deb
+cloudflared --version
+```
+ 
+### Levantar el túnel
+ 
+Con el contenedor ya corriendo en una terminal, abrir una segunda terminal y ejecutar:
+ 
+```bash
+cloudflared tunnel --url http://localhost:8501
+```
+ 
+Cloudflare genera una URL pública temporal con la forma:
+ 
+```
+https://<palabras-aleatorias>.trycloudflare.com
+```
+ 
+Esta URL queda activa mientras el proceso `cloudflared` siga corriendo.
+ 
+### 7.3. Características del túnel
+ 
+- HTTPS automático (certificado gestionado por Cloudflare).
+- Soporte nativo para WebSockets (necesario para Streamlit).
+- No requiere abrir puertos en el router ni configurar NAT.
+- La URL es efímera: cambia cada vez que se reinicia el túnel.
+---
+ 
+## Conclusión
+ 
+El despliegue combina contenedorización (Docker), un servicio local de inferencia (Ollama) y un túnel HTTPS gestionado (Cloudflare Tunnel) para lograr una exposición pública rápida, segura y sin costo. La arquitectura es reproducible en cualquier equipo con Docker y permite separar claramente las responsabilidades de cada componente del sistema.
