@@ -304,7 +304,7 @@ sudo systemctl restart ollama
 <h3>Modelos necesarios</h3>
 <p>Verificar y descargar los modelos requeridos por la aplicación:</p>
 <pre><code class="language-bash">ollama list
-ollama pull &lt;nombre_del_modelo&gt;
+ollama pull llama3;
 </code></pre>
 <hr>
 <h2>Ejecución del Contenedor Docker</h2>
