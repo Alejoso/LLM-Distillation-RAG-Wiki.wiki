@@ -222,7 +222,7 @@ Tras ejecutar el Juez, la interfaz se actualizará para mostrar un panel de mét
 
 ---
 
-Video demostrativo: https://youtu.be/m_5zkyW8EdY
+Video demostrativo: https://youtu.be/2j4IcBFHpzY
 
 # 6. Documentación del despliegue
   
